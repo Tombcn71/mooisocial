@@ -3,8 +3,8 @@ import type { Locale } from "@/lib/i18n";
 export const photoText = {
   es: {
     title: "Tus fotos de la semana 📸",
-    meaning: "Mira tu trabajo con otros ojos",
-    creative: "Tres fotos a la semana, hechas con intención.",
+    meaning: "Un poco de deberes, de los divertidos 📸",
+    creative: "Tres fotos esta semana. Sin notas, solo aplausos.",
     pending: "📸 Te faltan fotos esta semana:",
     take: "Hacer foto",
     redo: "Cambiar foto",
@@ -16,8 +16,8 @@ export const photoText = {
   },
   en: {
     title: "Your photos this week 📸",
-    meaning: "See your work with new eyes",
-    creative: "Three photos a week, taken with intention.",
+    meaning: "A little homework, the fun kind 📸",
+    creative: "Three photos this week. No grades, just applause.",
     pending: "📸 Photos still to take this week:",
     take: "Take photo",
     redo: "Change photo",
