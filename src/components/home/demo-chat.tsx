@@ -1,159 +1,105 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import {
-  Mic,
-} from "lucide-react";
-import { Bubble, BubbleContent } from "@/components/ui/bubble";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Message, MessageContent, MessageHeader } from "@/components/ui/message";
-import { PostPreview } from "@/components/post-preview";
+import { useEffect, useState } from "react";
+import { Mic, Sparkles } from "lucide-react";
+import { channelNames, channels } from "@/lib/channels";
 import type { Dictionary } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-const waves = [
-  "h-3",
-  "h-6 [animation-delay:150ms]",
-  "h-10 [animation-delay:300ms]",
-  "h-5 [animation-delay:450ms]",
-  "h-3 [animation-delay:600ms]",
-];
+// Een nagespeelde telefoon: dezelfde stappen als in de echte app.
+const POST = 3;
 
 export function DemoChat({ text }: { text: Dictionary["demo"] }) {
-  const script = [
-    { mine: false, content: text.q1 },
-    { mine: true, content: text.a1 },
-    { mine: false, content: text.q2 },
-    { mine: true, content: text.a2 },
-    { mine: false, content: text.thanks },
-  ];
-  // step = het bericht dat nu aan de beurt is, typed = aantal getypte tekens
-  const [{ step, typed }, setProgress] = useState({ step: 0, typed: 0 });
-  const [paused, setPaused] = useState(false);
-  const scroller = useRef<HTMLDivElement>(null);
-
-  // Na het gesprek volgt één stap "schrijven" en daarna de post.
-  const writing = step === script.length;
-  const done = step > script.length;
-  const current = script[step];
-  const listening = !paused && current?.mine === true;
-  const length = current?.content.length ?? 0;
-  const mine = current?.mine ?? false;
+  const answer = `${text.a1} ${text.a2}`;
+  // stage: 0 vraag, 1 praten, 2 magie, 3 t/m 5 de drie kanalen
+  const [{ stage, typed }, setState] = useState({ stage: 0, typed: 0 });
 
   useEffect(() => {
-    if (paused || done) return;
-
-    if (writing) {
-      const timer = setTimeout(() => setProgress({ step: step + 1, typed: 0 }), 2200);
-      return () => clearTimeout(timer);
-    }
-
-    const finished = typed >= length;
-    // mooisocial's berichten verschijnen in één keer, jouw antwoorden letter voor letter.
-    const delay = finished ? 900 : mine ? (typed === 0 ? 700 : 35) : 1100;
+    const typing = stage === 1 && typed < answer.length;
+    const delay = typing ? 35 : [2500, 900, 2200, 3500, 3500, 5000][stage];
 
     const timer = setTimeout(() => {
+      if (!typing) return setState({ stage: (stage + 1) % 6, typed: 0 });
       const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      setProgress(
-        finished
-          ? { step: step + 1, typed: 0 }
-          : { step, typed: mine && !still ? typed + 1 : length },
-      );
+      setState({ stage, typed: still ? answer.length : typed + 1 });
     }, delay);
 
     return () => clearTimeout(timer);
-  }, [paused, done, writing, step, typed, length, mine]);
+  }, [stage, typed, answer.length]);
 
-  useEffect(() => {
-    scroller.current?.scrollTo({ top: scroller.current.scrollHeight });
-  }, [step, typed]);
-
-  function toggle() {
-    if (done) {
-      setProgress({ step: 0, typed: 0 });
-      setPaused(false);
-    } else {
-      setPaused(!paused);
-    }
-  }
-
-  const status = paused ? text.resume : writing ? text.writing : listening ? text.listening : text.thinking;
-  const buttonLabel = paused ? text.resume : text.pause;
-
-  if (done) return <PostPreview text={text} onReplay={toggle} />;
-
-  return (
-    <Card className="w-full min-w-0 pt-0">
-      <div className="flex flex-col items-center gap-3 bg-primary px-4 py-8 text-primary-foreground">
-        <div className="flex items-center gap-5">
-          <Waves active={listening} />
-          <div className="relative">
-            {(listening || !paused) && (
-              <span
-                aria-hidden
-                className={cn(
-                  "absolute inset-0 rounded-full bg-accent motion-safe:animate-ping",
-                  !listening && "opacity-30",
-                )}
-              />
-            )}
-            <Button
-              aria-label={buttonLabel}
-              onClick={toggle}
-              className={cn(
-                "relative rounded-full bg-accent text-accent-foreground ring-8 ring-accent/35 hover:scale-105 hover:bg-accent",
-                "size-28",
-              )}
-            >
-              <Mic className="size-12" />
-            </Button>
-          </div>
-          <Waves active={listening} />
-        </div>
-        <p className="min-h-7 text-center font-heading text-xl font-semibold" aria-live="polite">
-          {status}
-        </p>
-      </div>
-
-      <CardContent className="flex flex-col gap-4">
-        <p className="text-sm text-muted-foreground">{text.label}</p>
-
-        <div ref={scroller} className="flex h-80 flex-col gap-4 overflow-y-auto">
-          {script.slice(0, step + 1).map((line, index) => {
-            const content = index < step ? line.content : line.content.slice(0, typed);
-            if (!content) return null;
-            const align = line.mine ? "end" : "start";
-
-            return (
-              <Message key={line.content} align={align}>
-                <MessageContent>
-                  <MessageHeader>{line.mine ? text.you : "mooisocial"}</MessageHeader>
-                  <Bubble variant={line.mine ? "default" : "secondary"} align={align}>
-                    <BubbleContent className="text-base">{content}</BubbleContent>
-                  </Bubble>
-                </MessageContent>
-              </Message>
-            );
-          })}
-        </div>
-      </CardContent>
-    </Card>
+  const talking = stage === 1;
+  const channel = channels[stage - POST];
+  const image = (
+    <div className="flex min-h-0 flex-1 items-center bg-linear-to-br from-primary to-accent p-4">
+      <p className="font-heading text-lg leading-tight font-bold text-primary-foreground">
+        {text.quote}
+      </p>
+    </div>
   );
-}
 
-function Waves({ active }: { active: boolean }) {
   return (
-    <div className="flex h-10 w-12 items-center justify-center gap-1" aria-hidden>
-      {waves.map((wave) => (
-        <span
-          key={wave}
-          className={cn(
-            "w-1.5 rounded-full bg-primary-foreground",
-            active ? cn("motion-safe:animate-pulse", wave) : "h-1.5 opacity-40",
-          )}
-        />
-      ))}
+    <div className="mx-auto w-full max-w-xs rounded-[2.5rem] border-8 border-foreground bg-background shadow-2xl">
+      <div className="flex h-[32rem] flex-col gap-3 overflow-hidden rounded-[2rem] p-3">
+        <p className="text-center font-heading text-lg font-bold text-primary">mooisocial</p>
+
+        {stage < 2 && (
+          <>
+            <p className="rounded-2xl border bg-card p-3 font-heading text-base leading-snug font-semibold">
+              {text.q1}
+            </p>
+            <button
+              type="button"
+              aria-label={text.replay}
+              onClick={() => setState({ stage: 1, typed: 0 })}
+              className="relative mx-auto my-2 flex size-24 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground ring-8 ring-accent/25"
+            >
+              {talking && (
+                <span aria-hidden className="absolute inset-0 rounded-full bg-accent opacity-40 motion-safe:animate-ping" />
+              )}
+              <Mic aria-hidden className="relative size-10" />
+            </button>
+            <p className="h-6 text-center font-semibold">{talking && text.listening}</p>
+            {talking && (
+              <p className="rounded-2xl border bg-card p-3 text-sm leading-relaxed">
+                {answer.slice(0, typed)}
+              </p>
+            )}
+          </>
+        )}
+
+        {stage === 2 && (
+          <div className="flex flex-1 flex-col items-center justify-center gap-6 rounded-3xl bg-primary p-4 text-primary-foreground">
+            <div className="relative flex size-28 items-center justify-center" aria-hidden>
+              <span className="absolute inset-0 rounded-full border-4 border-primary-foreground/20 border-t-accent motion-safe:animate-spin" />
+              <Sparkles className="size-12 motion-safe:animate-pulse" />
+            </div>
+            <p className="text-center font-heading text-lg font-semibold">{text.writing}</p>
+          </div>
+        )}
+
+        {channel && (
+          <>
+            <div className="grid grid-cols-3 rounded-full bg-secondary p-1 text-center text-xs font-semibold">
+              {channels.map((c) => (
+                <span key={c} className={cn("rounded-full py-2", c === channel && "bg-primary text-primary-foreground")}>
+                  {channelNames[c]}
+                </span>
+              ))}
+            </div>
+            <article
+              key={channel}
+              className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border bg-white text-neutral-900 motion-safe:animate-in motion-safe:duration-500 motion-safe:fade-in motion-safe:slide-in-from-bottom-4"
+            >
+              <p className="p-3 pb-2 text-sm font-semibold">{text.author}</p>
+              {channel === "instagram" && image}
+              <p className={cn("px-3 py-2 text-xs leading-relaxed whitespace-pre-line", channel === "instagram" && "line-clamp-3 shrink-0")}>
+                {text.post}
+              </p>
+              {channel !== "instagram" && image}
+            </article>
+          </>
+        )}
+      </div>
     </div>
   );
 }
