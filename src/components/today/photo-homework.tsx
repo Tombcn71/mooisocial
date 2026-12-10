@@ -69,7 +69,7 @@ export function PhotoHomework({ lang, owner, profession }: Props) {
               <span className="block text-sm font-semibold text-accent">{photo ? t.redo : t.take}</span>
             </span>
             {photo && <Check aria-hidden className="size-6 text-primary" />}
-            <input type="file" accept="image/*" className="sr-only" onChange={(event) => add(index, event.target.files?.[0])} />
+            <input type="file" accept="image/*" capture={/selfi/i.test(task) ? "user" : "environment"} className="sr-only" onChange={(event) => add(index, event.target.files?.[0])} />
           </label>
         );
       })}
