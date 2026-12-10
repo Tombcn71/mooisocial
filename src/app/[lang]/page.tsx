@@ -45,7 +45,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               {t.hero.cta}
             </Link>
 
-            <div className="mt-4 flex w-full max-w-lg flex-col gap-3">
+          </div>
+          <DemoChat key={lang} text={t.demo} />
+        </section>
+
+        <section>
+            <div className="mx-auto flex w-full max-w-lg flex-col items-center gap-3 text-center">
               <h2 className="font-heading text-xl font-bold text-primary">{photoText[lang].meaning}</h2>
               <p className="text-muted-foreground">{photoText[lang].creative}</p>
               <ul className="grid grid-cols-3 gap-2 sm:gap-3">
@@ -66,9 +71,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 })}
               </ul>
             </div>
-
-          </div>
-          <DemoChat key={lang} text={t.demo} />
         </section>
 
         <section className="flex flex-col gap-8">
