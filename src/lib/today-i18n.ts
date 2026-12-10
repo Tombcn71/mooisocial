@@ -1,0 +1,73 @@
+import type { Locale } from "@/lib/i18n";
+
+const es = {
+  greeting: "Hola, Carmen ☀️",
+  label: "La pregunta de hoy",
+  questions: [
+    "¿Qué te preguntó un cliente esta semana?",
+    "¿Qué problema de un cliente ayudaste a resolver hace poco?",
+    "¿Qué consejo repites una y otra vez a tus clientes?",
+  ],
+  listen: "Escuchar",
+  another: "Otra pregunta",
+  tap: "Toca y habla",
+  again: "Grabar otra vez",
+  create: "Crear mi publicación",
+  write: "Prefiero escribir",
+  speak: "Prefiero hablar",
+  placeholder: "Escribe tu respuesta…",
+  love: "Me encanta",
+  loved: "¡Genial! En esta demo todavía no se publica nada.",
+  change: "Cambiar algo",
+  changeSoon: "Pronto podrás decir qué cambiar, simplemente hablando.",
+  week: "Esta semana",
+  weekCount: "2 de 5 publicaciones listas",
+  recording: "Tú hablas…",
+  done: "He terminado",
+  hint: "Pulsa el botón o di «he terminado»",
+  unsupported: "Este navegador no puede escribir lo que dices. Escribe tu respuesta.",
+  noMic: "No puedo usar el micrófono. Permite el acceso o escribe tu respuesta.",
+  empty: "No te he oído. Inténtalo otra vez.",
+  magic: "La magia está en marcha ✨",
+  preview: "Hecha con tus propias palabras. La IA no está disponible ahora.",
+  closing: "¿Te ha pasado algo parecido? 👇",
+  privacy: "Tu navegador convierte tu voz en texto y la IA escribe tu publicación. Nosotros no guardamos nada.",
+};
+
+export type TodayText = typeof es;
+
+const en: TodayText = {
+  greeting: "Hi, Carmen ☀️",
+  label: "Today's question",
+  questions: [
+    "What did a client ask you this week?",
+    "Which client problem did you recently help solve?",
+    "What advice do you find yourself repeating to clients?",
+  ],
+  listen: "Listen",
+  another: "Another question",
+  tap: "Tap and talk",
+  again: "Record again",
+  create: "Create my post",
+  write: "I'd rather type",
+  speak: "I'd rather talk",
+  placeholder: "Type your answer…",
+  love: "Love it",
+  loved: "Great! Nothing gets posted in this demo.",
+  change: "Change something",
+  changeSoon: "Soon you can say what to change, just by talking.",
+  week: "This week",
+  weekCount: "2 of 5 posts ready",
+  recording: "You talk…",
+  done: "I'm done",
+  hint: "Tap the button or say “I'm done”",
+  unsupported: "This browser can't write down what you say. Type your answer.",
+  noMic: "I can't use the microphone. Allow access or type your answer.",
+  empty: "I didn't hear you. Try again.",
+  magic: "Making the magic happen ✨",
+  preview: "Made from your own words. The AI isn't available right now.",
+  closing: "Has this happened to you? 👇",
+  privacy: "Your browser turns your voice into text and AI writes your post. We don't store anything.",
+};
+
+export const todayText: Record<Locale, TodayText> = { es, en };

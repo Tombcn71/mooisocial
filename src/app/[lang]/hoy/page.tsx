@@ -1,0 +1,23 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { SiteMenu } from "@/components/site-menu";
+import { TodayScreen } from "@/components/today/today-screen";
+import { dictionaries, isLocale } from "@/lib/i18n";
+import { todayText } from "@/lib/today-i18n";
+
+export default async function Page({ params }: PageProps<"/[lang]/hoy">) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+
+  return (
+    <main className="mx-auto flex w-full max-w-md flex-col gap-6 px-4 py-4">
+      <header className="flex items-center justify-between">
+        <Link href={`/${lang}`} className="font-heading text-2xl font-bold text-primary">
+          mooisocial
+        </Link>
+        <SiteMenu lang={lang} path="/hoy" label={dictionaries[lang].language} />
+      </header>
+      <TodayScreen key={lang} lang={lang} text={todayText[lang]} post={dictionaries[lang].demo} />
+    </main>
+  );
+}
