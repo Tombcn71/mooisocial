@@ -49,6 +49,20 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <DemoChat key={lang} text={t.demo} />
         </section>
 
+        <section className="flex flex-col gap-8">
+          <h2 className="font-heading text-2xl sm:text-4xl font-bold text-primary">{t.how.title}</h2>
+          <div className="grid gap-6 md:grid-cols-3">
+            {t.how.steps.map(([title, text]) => (
+              <Card key={title}>
+                <CardHeader>
+                  <CardTitle className="text-2xl text-primary">{title}</CardTitle>
+                </CardHeader>
+                <CardContent className="text-lg">{text}</CardContent>
+              </Card>
+            ))}
+          </div>
+        </section>
+
         <section>
             <div className="mx-auto flex w-full max-w-lg flex-col items-center gap-3 text-center">
               <h2 className="font-heading text-xl font-bold text-primary">{photoText[lang].meaning}</h2>
@@ -71,20 +85,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 })}
               </ul>
             </div>
-        </section>
-
-        <section className="flex flex-col gap-8">
-          <h2 className="font-heading text-2xl sm:text-4xl font-bold text-primary">{t.how.title}</h2>
-          <div className="grid gap-6 md:grid-cols-3">
-            {t.how.steps.map(([title, text]) => (
-              <Card key={title}>
-                <CardHeader>
-                  <CardTitle className="text-2xl text-primary">{title}</CardTitle>
-                </CardHeader>
-                <CardContent className="text-lg">{text}</CardContent>
-              </Card>
-            ))}
-          </div>
         </section>
 
         <section className="flex flex-col items-center gap-6 rounded-4xl bg-primary px-5 py-10 sm:px-6 sm:py-16 text-center text-primary-foreground">
