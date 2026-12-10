@@ -68,9 +68,9 @@ export function DemoChat({ text }: { text: Dictionary["demo"] }) {
         )}
 
         {stage === 2 && (
-          <div className="flex flex-1 flex-col items-center justify-center gap-6 rounded-3xl bg-primary p-4 text-primary-foreground">
+          <div className="flex flex-1 flex-col items-center justify-center gap-6 rounded-3xl bg-white p-4 text-primary">
             <div className="relative flex size-28 items-center justify-center" aria-hidden>
-              <span className="absolute inset-0 rounded-full border-4 border-primary-foreground/20 border-t-accent motion-safe:animate-spin" />
+              <span className="absolute inset-0 rounded-full border-4 border-secondary border-t-accent motion-safe:animate-spin" />
               <Sparkles className="size-12 motion-safe:animate-pulse" />
             </div>
             <p className="text-center font-heading text-lg font-semibold">{text.writing}</p>
