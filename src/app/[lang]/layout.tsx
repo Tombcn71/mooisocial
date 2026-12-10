@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { ClerkProvider } from "@clerk/nextjs";
 import { enUS, esES } from "@clerk/localizations";
 import { clerkIsConfigured } from "@/lib/clerk";
-import { Feedback } from "@/components/feedback";
 import { dictionaries, isLocale, locales } from "@/lib/i18n";
 import "../globals.css";
 
@@ -29,7 +28,6 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   return (
     <html lang={lang} className={`${sans.variable} ${heading.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">
-        <Feedback lang={lang} />
         {clerkIsConfigured ? (
           <ClerkProvider localization={clerkLanguages[lang]}>{children}</ClerkProvider>
         ) : (

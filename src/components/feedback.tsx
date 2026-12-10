@@ -11,9 +11,9 @@ const text = {
     open: "Tu opinión",
     title: "¿Qué nos quieres contar?",
     types: [
-      { id: "compliment", label: "💐 Me gusta", question: "¿Qué es lo que más te ha gustado?" },
       { id: "idea", label: "💡 Una idea", question: "¿Qué te gustaría que hiciera la app?" },
       { id: "change", label: "🔧 Cambiaría algo", question: "¿Qué te ha costado o harías de otra forma?" },
+      { id: "compliment", label: "💐 Me gusta", question: "¿Qué es lo que más te ha gustado?" },
     ],
     send: "Enviar",
     thanks: "¡Gracias de corazón!",
@@ -24,9 +24,9 @@ const text = {
     open: "Feedback",
     title: "What would you like to tell us?",
     types: [
-      { id: "compliment", label: "💐 I like it", question: "What did you like most?" },
       { id: "idea", label: "💡 An idea", question: "What would you like the app to do?" },
       { id: "change", label: "🔧 Change something", question: "What was hard, or what would you do differently?" },
+      { id: "compliment", label: "💐 I like it", question: "What did you like most?" },
     ],
     send: "Send",
     thanks: "Thank you so much!",

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteMenu } from "@/components/site-menu";
+import { Feedback } from "@/components/feedback";
 import { TodayScreen } from "@/components/today/today-screen";
 import { dictionaries, isLocale } from "@/lib/i18n";
 import { todayText } from "@/lib/today-i18n";
@@ -18,6 +19,7 @@ export default async function Page({ params }: PageProps<"/[lang]/hoy">) {
         <SiteMenu lang={lang} path="/hoy" label={dictionaries[lang].language} />
       </header>
       <TodayScreen key={lang} lang={lang} text={todayText[lang]} post={dictionaries[lang].demo} />
+      <Feedback lang={lang} />
     </main>
   );
 }
