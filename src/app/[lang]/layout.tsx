@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const meta = dictionaries[lang].meta;
-  const images = [{ url: `/og-${lang}.png?v=2`, width: 1200, height: 630 }];
+  const images = [{ url: `/og-${lang}.png`, width: 1200, height: 630 }];
 
   // Dit toont WhatsApp, LinkedIn en dergelijke boven een gedeelde link.
   return {
