@@ -7,7 +7,7 @@ export function isLocale(value: string): value is Locale {
 
 const en = {
   "meta": {
-    "title": "mooisocial — from client conversation to social media",
+    "title": "mooi.social — from client conversation to social media",
     "description": "Answer one question a day in your own words and AI turns it into a beautiful social media post."
   },
   "login": "Log in",
@@ -22,7 +22,7 @@ const en = {
     "label": "Example conversation",
     "you": "You",
     "listening": "You talk…",
-    "thinking": "mooisocial is thinking…",
+    "thinking": "mooi.social is thinking…",
     "done": "Your post is ready",
     "replay": "Play again",
     "pause": "Pause",
@@ -51,7 +51,7 @@ const en = {
     "text": "Nothing is posted without your approval.",
     "cta": "Start a conversation"
   },
-  "footer": "mooisocial — for women in business",
+  "footer": "mooi.social — for women in business",
   "authMissing": "Login isn't connected yet. Add the Clerk keys to .env.local.",
   "language": "Language"
 };
@@ -60,7 +60,7 @@ export type Dictionary = typeof en;
 
 const es: Dictionary = {
   "meta": {
-    "title": "mooisocial — de la conversación con clientes a las redes sociales",
+    "title": "mooi.social — de la conversación con clientes a las redes sociales",
     "description": "Responde una pregunta al día con tus propias palabras y la IA la convierte en una publicación bonita."
   },
   "login": "Iniciar sesión",
@@ -75,7 +75,7 @@ const es: Dictionary = {
     "label": "Conversación de ejemplo",
     "you": "Tú",
     "listening": "Tú hablas…",
-    "thinking": "mooisocial está pensando…",
+    "thinking": "mooi.social está pensando…",
     "done": "Tu publicación está lista",
     "replay": "Ver otra vez",
     "pause": "Pausar",
@@ -104,7 +104,7 @@ const es: Dictionary = {
     "text": "No se publica nada sin tu aprobación.",
     "cta": "Empieza una conversación"
   },
-  "footer": "mooisocial — para mujeres emprendedoras",
+  "footer": "mooi.social — para mujeres emprendedoras",
   "authMissing": "El inicio de sesión aún no está conectado. Añade las claves de Clerk en .env.local.",
   "language": "Idioma"
 };

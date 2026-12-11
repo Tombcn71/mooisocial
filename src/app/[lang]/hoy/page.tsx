@@ -16,7 +16,7 @@ export default async function Page({ params }: PageProps<"/[lang]/hoy">) {
     <main className="mx-auto flex w-full max-w-md flex-col gap-6 px-4 py-4">
       <header className="flex items-center justify-between">
         <Link href={`/${lang}`} className="font-heading text-2xl font-bold text-primary">
-          mooisocial
+          mooi.social
         </Link>
         <div className="flex items-center gap-3">
           {clerkIsConfigured && <UserButton />}

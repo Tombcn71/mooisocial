@@ -10,7 +10,7 @@ export function AuthScreen({ mode, lang }: { mode: "inloggen" | "aanmelden"; lan
   return (
     <main className="flex flex-1 flex-col items-center justify-center gap-6 p-6 text-center">
       <Link href={`/${lang}`} className="font-heading text-3xl font-bold text-primary">
-        mooisocial
+        mooi.social
       </Link>
       {!clerkIsConfigured ? (
         <p className="max-w-md">{dictionaries[lang].authMissing}</p>

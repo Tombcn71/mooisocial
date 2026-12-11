@@ -40,7 +40,7 @@ export function DemoChat({ text }: { text: Dictionary["demo"] }) {
   return (
     <div className="mx-auto w-full max-w-xs rounded-[2.5rem] border-8 border-foreground bg-background shadow-2xl">
       <div className="flex h-[32rem] flex-col gap-3 overflow-hidden rounded-[2rem] p-3">
-        <p className="text-center font-heading text-lg font-bold text-primary">mooisocial</p>
+        <p className="text-center font-heading text-lg font-bold text-primary">mooi.social</p>
 
         {stage < 2 && (
           <>
