@@ -23,7 +23,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:p-6">
-        <span className="font-heading text-3xl font-bold text-primary">mooi.social</span>
+        <span className="font-heading text-3xl font-bold text-primary">mooisocial</span>
         <SiteMenu lang={lang} login={t.login} label={t.language} />
       </header>
 
