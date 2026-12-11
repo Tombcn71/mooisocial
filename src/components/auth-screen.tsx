@@ -15,9 +15,9 @@ export function AuthScreen({ mode, lang }: { mode: "inloggen" | "aanmelden"; lan
       {!clerkIsConfigured ? (
         <p className="max-w-md">{dictionaries[lang].authMissing}</p>
       ) : mode === "inloggen" ? (
-        <SignIn path={signInUrl} signUpUrl={signUpUrl} fallbackRedirectUrl={`/${lang}`} />
+        <SignIn path={signInUrl} signUpUrl={signUpUrl} fallbackRedirectUrl={`/${lang}/hoy`} />
       ) : (
-        <SignUp path={signUpUrl} signInUrl={signInUrl} fallbackRedirectUrl={`/${lang}`} />
+        <SignUp path={signUpUrl} signInUrl={signInUrl} fallbackRedirectUrl={`/${lang}/empezar`} />
       )}
     </main>
   );

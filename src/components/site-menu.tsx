@@ -22,9 +22,9 @@ export function SiteMenu({ lang, path = "", login, label }: Props) {
         </Link>
       ))}
       {login && (
-        <button type="button" className={item}>
+        <Link href={`/${lang}/inloggen`} className={item}>
           {login}
-        </button>
+        </Link>
       )}
     </>
   );

@@ -11,15 +11,30 @@ function addLocale(request: NextRequest) {
     return NextResponse.next();
   }
 
-  const url = request.nextUrl.clone();
   // Oude /nl-links komen ook op het Spaans uit.
   const rest = pathname.replace(/^\/nl(?=\/|$)/, "");
+  const url = request.nextUrl.clone();
   url.pathname = `/es${rest === "/" ? "" : rest}`;
   return NextResponse.redirect(url);
 }
 
+// De app en alles wat AI-kosten maakt is alleen voor ingelogde gebruikers.
+const appPage = /^\/(es|en)\/(hoy|empezar)(\/|$)/;
+
 export default clerkIsConfigured
-  ? clerkMiddleware((_auth, request) => addLocale(request))
+  ? clerkMiddleware(async (auth, request) => {
+      const { pathname } = request.nextUrl;
+      const isApi = pathname.startsWith("/api/");
+      const page = pathname.match(appPage);
+
+      if ((isApi || page) && !(await auth()).userId) {
+        if (isApi) return Response.json({ error: "unauthorized" }, { status: 401 });
+        const url = new URL(`/${page![1]}/aanmelden`, request.url);
+        url.searchParams.set("redirect_url", request.url);
+        return NextResponse.redirect(url);
+      }
+      return addLocale(request);
+    })
   : addLocale;
 
 export const config = {
