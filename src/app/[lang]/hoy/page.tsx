@@ -5,7 +5,7 @@ import { SiteMenu } from "@/components/site-menu";
 import { Feedback } from "@/components/feedback";
 import { TodayScreen } from "@/components/today/today-screen";
 import { clerkIsConfigured } from "@/lib/clerk";
-import { dictionaries, isLocale } from "@/lib/i18n";
+import { dictionaries, href, isLocale } from "@/lib/i18n";
 import { todayText } from "@/lib/today-i18n";
 
 export default async function Page({ params }: PageProps<"/[lang]/hoy">) {
@@ -15,7 +15,7 @@ export default async function Page({ params }: PageProps<"/[lang]/hoy">) {
   return (
     <main className="mx-auto flex w-full max-w-md flex-col gap-6 px-4 py-4">
       <header className="flex items-center justify-between">
-        <Link href={`/${lang}`} className="font-heading text-2xl font-bold text-primary">
+        <Link href={href(lang)} className="font-heading text-2xl font-bold text-primary">
           mooisocial
         </Link>
         <div className="flex items-center gap-3">

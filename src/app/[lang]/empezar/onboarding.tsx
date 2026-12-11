@@ -6,7 +6,7 @@ import { ArrowLeft } from "lucide-react";
 import { ColorPicker } from "@/components/color-picker";
 import { Magic } from "@/components/today/magic";
 import { Button } from "@/components/ui/button";
-import type { Locale } from "@/lib/i18n";
+import { href, type Locale } from "@/lib/i18n";
 import type { OnboardingText } from "@/lib/onboarding-i18n";
 import { PROFILE_KEY } from "@/lib/profile";
 import { saveRemote } from "@/lib/sync";
@@ -46,7 +46,7 @@ export function Onboarding({ lang, text }: { lang: Locale; text: OnboardingText 
       const profile = JSON.stringify({ ...values, name: values.name.trim(), questions, colors });
       localStorage.setItem(PROFILE_KEY, profile);
       await saveRemote("profile", profile);
-      router.push(`/${lang}/hoy`);
+      router.push(href(lang, "/hoy"));
       // Next.js bewaart dit scherm: maak het leeg voor een volgende persoon.
       setStep(0);
       setValues({ name: "", profession: "", audience: "" });

@@ -110,3 +110,8 @@ const es: Dictionary = {
 };
 
 export const dictionaries: Record<Locale, Dictionary> = { es, en };
+
+// Spaans is de hoofdtaal en staat niet in het adres; Engels staat onder /en.
+export function href(lang: Locale, path = "") {
+  return lang === "es" ? path || "/" : `/${lang}${path}`;
+}

@@ -1,25 +1,28 @@
 import { clerkMiddleware } from "@clerk/nextjs/server";
 import { NextResponse, type NextRequest } from "next/server";
 import { clerkIsConfigured } from "@/lib/clerk";
-import { isLocale } from "@/lib/i18n";
+import { href } from "@/lib/i18n";
 
-// Adressen zonder taal gaan altijd naar het Spaans.
-function addLocale(request: NextRequest) {
+// Spaans staat zonder voorvoegsel in het adres, Engels onder /en.
+function route(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const first = pathname.split("/")[1];
-  if (isLocale(first) || first === "api" || first === "trpc" || first === "__clerk") {
+  if (first === "en" || first === "api" || first === "trpc" || first === "__clerk") {
     return NextResponse.next();
   }
 
-  // Oude /nl-links komen ook op het Spaans uit.
-  const rest = pathname.replace(/^\/nl(?=\/|$)/, "");
   const url = request.nextUrl.clone();
-  url.pathname = `/es${rest === "/" ? "" : rest}`;
-  return NextResponse.redirect(url);
+  // Oude /es- en /nl-links gaan naar het korte adres.
+  if (first === "es" || first === "nl") {
+    url.pathname = pathname.slice(3) || "/";
+    return NextResponse.redirect(url);
+  }
+  url.pathname = `/es${pathname === "/" ? "" : pathname}`;
+  return NextResponse.rewrite(url);
 }
 
 // De app en alles wat AI-kosten maakt is alleen voor ingelogde gebruikers.
-const appPage = /^\/(es|en)\/(hoy|empezar)(\/|$)/;
+const appPage = /^(?:\/(en|es))?\/(hoy|empezar)(\/|$)/;
 
 export default clerkIsConfigured
   ? clerkMiddleware(async (auth, request) => {
@@ -29,13 +32,13 @@ export default clerkIsConfigured
 
       if ((isApi || page) && !(await auth()).userId) {
         if (isApi) return Response.json({ error: "unauthorized" }, { status: 401 });
-        const url = new URL(`/${page![1]}/aanmelden`, request.url);
+        const url = new URL(href(page![1] === "en" ? "en" : "es", "/aanmelden"), request.url);
         url.searchParams.set("redirect_url", request.url);
         return NextResponse.redirect(url);
       }
-      return addLocale(request);
+      return route(request);
     })
-  : addLocale;
+  : route;
 
 export const config = {
   matcher: [

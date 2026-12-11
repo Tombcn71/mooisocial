@@ -7,7 +7,7 @@ import { Hand, Laptop, Smile, Sparkles } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { dictionaries, isLocale } from "@/lib/i18n";
+import { dictionaries, href, isLocale } from "@/lib/i18n";
 import { photoText } from "@/lib/photo-text";
 import { cn } from "@/lib/utils";
 
@@ -41,7 +41,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <p className="max-w-lg text-base text-muted-foreground sm:text-xl">
               {t.hero.text}
             </p>
-            <Link href={`/${lang}/empezar`} className={cn(buttonVariants(), bigButton)}>
+            <Link href={href(lang, "/empezar")} className={cn(buttonVariants(), bigButton)}>
               {t.hero.cta}
             </Link>
 
@@ -94,7 +94,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <p className="max-w-xl text-base sm:text-xl">
             {t.closing.text}
           </p>
-          <Link href={`/${lang}/empezar`} className={cn(buttonVariants({ variant: "secondary" }), bigButton)}>
+          <Link href={href(lang, "/empezar")} className={cn(buttonVariants({ variant: "secondary" }), bigButton)}>
             {t.closing.cta}
           </Link>
         </section>

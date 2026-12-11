@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import type { Locale } from "@/lib/i18n";
+import { href, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 const text = {
@@ -56,7 +56,7 @@ export function Pricing({ lang }: { lang: Locale }) {
                 </p>
               ))}
               {index === 0 ? (
-                <Link href={`/${lang}/empezar`} className={cn(buttonVariants(), button)}>
+                <Link href={href(lang, "/empezar")} className={cn(buttonVariants(), button)}>
                   {t.start}
                 </Link>
               ) : (

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Menu } from "lucide-react";
-import { locales, type Locale } from "@/lib/i18n";
+import { href, locales, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 type Props = { lang: Locale; path?: string; login?: string; label: string };
@@ -14,7 +14,7 @@ export function SiteMenu({ lang, path = "", login, label }: Props) {
       {locales.map((locale) => (
         <Link
           key={locale}
-          href={`/${locale}${path}`}
+          href={href(locale, path)}
           aria-current={locale === lang ? "page" : undefined}
           className={cn(item, "uppercase", locale === lang && "bg-secondary font-semibold")}
         >
@@ -22,7 +22,7 @@ export function SiteMenu({ lang, path = "", login, label }: Props) {
         </Link>
       ))}
       {login && (
-        <Link href={`/${lang}/inloggen`} className={item}>
+        <Link href={href(lang, "/inloggen")} className={item}>
           {login}
         </Link>
       )}
