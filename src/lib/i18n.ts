@@ -7,8 +7,8 @@ export function isLocale(value: string): value is Locale {
 
 const en = {
   "meta": {
-    "title": "mooisocial · Talk and post",
-    "description": "Your post in a minute, in your own voice."
+    "title": "mooisocial · Social media made easy",
+    "description": "A handy tool for creating your posts."
   },
   "login": "Log in",
   "hero": {
@@ -60,8 +60,8 @@ export type Dictionary = typeof en;
 
 const es: Dictionary = {
   "meta": {
-    "title": "mooisocial · Habla y publica",
-    "description": "Tu publicación en un minuto, con tu voz."
+    "title": "mooisocial · Tus redes sociales, fácil",
+    "description": "Una herramienta sencilla para crear tus publicaciones."
   },
   "login": "Iniciar sesión",
   "hero": {
