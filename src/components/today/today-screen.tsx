@@ -11,7 +11,8 @@ import { cleanColors } from "@/lib/brand";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { parseProfile, PROFILE_KEY, type Profile } from "@/lib/profile";
 import { photoText } from "@/lib/photo-text";
-import { usePhotoWeek } from "@/lib/photos";
+import { storeWeek, usePhotoWeek } from "@/lib/photos";
+import { loadRemote } from "@/lib/sync";
 import type { TodayText } from "@/lib/today-i18n";
 import { cn } from "@/lib/utils";
 
@@ -42,8 +43,28 @@ function readProfile() {
   }
 }
 
+// Haalt haar gegevens op en zet ze op dit toestel, ook als hier eerder iemand anders was.
+async function sync() {
+  const data = await loadRemote();
+  if (!data) return;
+  try {
+    if (data.profile) localStorage.setItem(PROFILE_KEY, data.profile);
+    else localStorage.removeItem(PROFILE_KEY);
+  } catch {
+    return;
+  }
+  storeWeek(parseProfile(data.profile ?? null)?.name ?? "demo", data.photos);
+}
+
 export function TodayScreen(props: Props) {
+  // Eerst ophalen: anders zouden nieuwe foto-opdrachten de bewaarde overschrijven.
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    sync().finally(() => setLoaded(true));
+  }, []);
+
   const stored = useSyncExternalStore(noSubscribe, readProfile, () => null);
+  if (!loaded) return <p className="py-16 text-center text-2xl motion-safe:animate-pulse">✨</p>;
   return <Today key={stored ?? "demo"} {...props} profile={parseProfile(stored)} />;
 }
 

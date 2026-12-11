@@ -1,4 +1,5 @@
 import { useMemo, useSyncExternalStore } from "react";
+import { saveRemote } from "@/lib/sync";
 
 // Foto's en opdrachten blijven op de telefoon, per profiel.
 export type PhotoWeek = { week: number; tasks: string[]; photos: (string | null)[] };
@@ -31,7 +32,18 @@ export function readWeek(owner: string, raw = read(owner)): PhotoWeek | null {
 }
 
 export function saveWeek(owner: string, data: PhotoWeek) {
-  localStorage.setItem(key(owner), JSON.stringify(data));
+  storeWeek(owner, JSON.stringify(data));
+  void saveRemote("photos", JSON.stringify(data));
+}
+
+// Alleen de kopie op de telefoon bijwerken.
+export function storeWeek(owner: string, raw: string | undefined) {
+  try {
+    if (raw) localStorage.setItem(key(owner), raw);
+    else localStorage.removeItem(key(owner));
+  } catch {
+    // Opslag vol of geblokkeerd.
+  }
   listeners.forEach((listener) => listener());
 }
 
