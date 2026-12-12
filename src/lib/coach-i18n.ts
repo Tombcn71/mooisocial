@@ -18,7 +18,7 @@ const es = {
     { id: "length", kind: "choice", label: "¿Cómo son tus frases?", options: ["Cortas y directas", "Largas y detalladas"] },
     { id: "doubt", kind: "choice", label: "Si una clienta duda, ¿qué le dirías?", options: ["«Tranquila, empieza por algo pequeño.»", "«Ya lo haces genial, confía en ti.»", "«Vamos paso a paso, yo te ayudo.»"] },
     { id: "ask", kind: "choice", label: "¿Qué pregunta te gusta más?", options: ["«¿Qué te preguntó un cliente?»", "«¿Qué te hizo sonreír esta semana?»", "«¿Qué has aprendido últimamente?»"] },
-  ] satisfies Question[],
+  ] as Question[],
 };
 
 export type CoachText = typeof es;
