@@ -2,7 +2,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { UserButton } from "@clerk/nextjs";
 import { SiteMenu } from "@/components/site-menu";
-import { Feedback } from "@/components/feedback";
 import { TodayScreen } from "@/components/today/today-screen";
 import { clerkIsConfigured } from "@/lib/clerk";
 import { dictionaries, href, isLocale } from "@/lib/i18n";
@@ -24,7 +23,6 @@ export default async function Page({ params }: PageProps<"/[lang]/hoy">) {
         </div>
       </header>
       <TodayScreen key={lang} lang={lang} text={todayText[lang]} post={dictionaries[lang].demo} />
-      <Feedback lang={lang} />
     </main>
   );
 }

@@ -3,7 +3,7 @@ import { z } from "zod";
 import { getDb } from "@/lib/db";
 
 // Profiel en foto's per ingelogde gebruiker.
-const Input = z.object({ key: z.enum(["profile", "photos", "coach"]), value: z.string().max(3_000_000) });
+const Input = z.object({ key: z.enum(["profile", "photos"]), value: z.string().max(3_000_000) });
 
 async function connect() {
   const sql = getDb();

@@ -1,5 +1,5 @@
 // De database is leidend; de telefoon houdt een kopie voor snelheid.
-export async function saveRemote(key: "profile" | "photos" | "coach", value: string) {
+export async function saveRemote(key: "profile" | "photos", value: string) {
   try {
     const response = await fetch("/api/data", {
       method: "PUT",
@@ -13,7 +13,7 @@ export async function saveRemote(key: "profile" | "photos" | "coach", value: str
   }
 }
 
-export async function loadRemote(): Promise<{ profile?: string; photos?: string; coach?: string } | null> {
+export async function loadRemote(): Promise<{ profile?: string; photos?: string } | null> {
   try {
     const response = await fetch("/api/data");
     return response.ok ? await response.json() : null;
