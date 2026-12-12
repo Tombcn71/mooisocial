@@ -9,6 +9,22 @@ type Note = {
   category: string; importance: string; message: string; english: string; done: boolean; created_at: string;
 };
 
+const pages: Record<string, string> = {
+  "": "Homepage",
+  "/hoy": "Daily question (app)",
+  "/empezar": "Onboarding",
+  "/inloggen": "Log in",
+  "/aanmelden": "Sign up",
+  "/review": "This list",
+};
+
+// Van adres naar een gewone naam, met de taal erbij.
+function pageName(path: string) {
+  const english = path === "/en" || path.startsWith("/en/");
+  const rest = english ? path.slice(3).replace(/\/$/, "") : path.replace(/\/$/, "");
+  return `${pages[rest] ?? rest} (${english ? "English" : "Spanish"})`;
+}
+
 const importance: Record<string, string> = { nice: "Nice to have", better: "Should be better", must: "Must change" };
 
 // Alleen voor ingelogde gebruikers: alle ideeën van Martina, in het Engels.
@@ -44,9 +60,9 @@ export default function Page() {
           </p>
           <p className="text-lg font-semibold">{note.message}</p>
           <p className="text-sm">
-            Page: <strong>{note.path}</strong> · {note.width}px · on: “{note.snippet}”
+            <strong>{pageName(note.path)}</strong> · {note.width < 640 ? "Phone" : "Computer"} ·{" "}
+            {new Date(note.created_at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}
           </p>
-          <p className="text-xs break-all text-muted-foreground">{note.selector}</p>
           <Button variant="secondary" className="h-11 self-start rounded-full px-4" onClick={() => toggle(note)}>
             {note.done ? "Mark as to do" : "Mark as done"}
           </Button>
