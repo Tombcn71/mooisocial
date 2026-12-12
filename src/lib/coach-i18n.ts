@@ -3,8 +3,9 @@ import type { Locale } from "@/lib/i18n";
 export type Group = { title: string; questions: { id: string; label: string; options: string[] }[] };
 
 const es = {
-  title: "Así habla mooisocial con tus clientas",
-  intro: "Toca lo que más te guste. Abajo verás al momento cómo suena.",
+  title: "Ajustes de la IA",
+  intro: "Elige cómo habla tu asistente de IA con tus clientas. Abajo ves cómo suena. Al terminar, pulsa Guardar.",
+  save: "Guardar",
   saved: "¡Guardado!",
   failed: "No se ha podido guardar.",
   noKey: "Abre el enlace que te hemos enviado para poder guardar.",
@@ -34,8 +35,9 @@ const es = {
 export type CoachText = typeof es;
 
 const en: CoachText = {
-  title: "How mooisocial talks to your clients",
-  intro: "Tap what you like. Below you see right away how it sounds.",
+  title: "AI settings",
+  intro: "Choose how your AI assistant talks to your clients. Below you see how it sounds. When you are done, press Save.",
+  save: "Save",
   saved: "Saved!",
   failed: "It couldn't be saved.",
   noKey: "Open the link we sent you so you can save.",

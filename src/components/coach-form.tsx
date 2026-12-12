@@ -34,7 +34,7 @@ function sample(lang: Locale, s: Settings) {
 
 export function CoachForm({ text, lang }: { text: CoachText; lang: Locale }) {
   const [settings, setSettings] = useState<Settings>({});
-  const [status, setStatus] = useState<"idle" | "saved" | "failed" | "noKey">("idle");
+  const [status, setStatus] = useState<"idle" | "busy" | "saved" | "failed" | "noKey">("idle");
 
   useEffect(() => {
     fetch("/api/coach")
@@ -43,17 +43,21 @@ export function CoachForm({ text, lang }: { text: CoachText; lang: Locale }) {
       .catch(() => {});
   }, []);
 
-  // Elke keuze wordt meteen opgeslagen.
-  async function choose(id: string, index: number) {
-    const next = { ...settings, [id]: index };
-    setSettings(next);
+  // Keuzes blijven op het scherm tot ze op Guardar drukt.
+  function choose(id: string, index: number) {
+    setSettings({ ...settings, [id]: index });
+    setStatus("idle");
+  }
+
+  async function save() {
     const key = new URLSearchParams(window.location.search).get("k");
     if (!key) return setStatus("noKey");
+    setStatus("busy");
     try {
       const response = await fetch("/api/coach", {
         method: "PUT",
         headers: { "Content-Type": "application/json", "x-coach-key": key },
-        body: JSON.stringify(next),
+        body: JSON.stringify(settings),
       });
       setStatus(response.ok ? "saved" : "failed");
     } catch {
@@ -94,6 +98,9 @@ export function CoachForm({ text, lang }: { text: CoachText; lang: Locale }) {
         <h2 className="text-sm font-semibold text-accent">{text.preview}</h2>
         <p className="text-sm">{example.q}</p>
         <p className="text-sm text-muted-foreground">{example.post}</p>
+        <Button className="h-14 w-full rounded-full text-lg" disabled={status === "busy"} onClick={save}>
+          {text.save}
+        </Button>
         <p role="status" className={cn("min-h-5 text-sm", status === "failed" || status === "noKey" ? "text-destructive" : "text-primary")}>
           {status === "saved" ? text.saved : status === "failed" ? text.failed : status === "noKey" ? text.noKey : ""}
         </p>
