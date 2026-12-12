@@ -22,12 +22,13 @@ function route(request: NextRequest) {
 }
 
 // De app en alles wat AI-kosten maakt is alleen voor ingelogde gebruikers.
-const appPage = /^(?:\/(en|es))?\/(hoy|empezar|coach)(\/|$)/;
+const appPage = /^(?:\/(en|es))?\/(hoy|empezar)(\/|$)/;
 
 export default clerkIsConfigured
   ? clerkMiddleware(async (auth, request) => {
       const { pathname } = request.nextUrl;
-      const isApi = pathname.startsWith("/api/");
+      // De coachpagina werkt zonder inloggen.
+      const isApi = pathname.startsWith("/api/") && !pathname.startsWith("/api/coach");
       const page = pathname.match(appPage);
 
       if ((isApi || page) && !(await auth()).userId) {

@@ -1,42 +1,64 @@
 import type { Locale } from "@/lib/i18n";
 
-type Question =
-  | { id: string; label: string; kind: "text"; placeholder?: string }
-  | { id: string; label: string; kind: "choice"; options: string[] };
+export type Group = { title: string; questions: { id: string; label: string; options: string[] }[] };
 
 const es = {
-  title: "¿Cómo eres como coach?",
-  intro: "Toca la opción que más se parezca a ti. Sin escribir nada.",
-  save: "Guardar",
-  saved: "¡Guardado! Gracias, Martina.",
-  failed: "No se ha podido guardar. Inténtalo otra vez.",
-  questions: [
-    { id: "voice", kind: "choice", label: "¿Cómo suenas con tus clientas?", options: ["Cercana y divertida", "Tranquila y cuidadosa", "Directa y clara", "Enérgica y motivadora"] },
-    { id: "humor", kind: "choice", label: "¿Y el humor?", options: ["Mucho", "Un poco", "Casi nada"] },
-    { id: "register", kind: "choice", label: "¿Les hablas de tú o de usted?", options: ["De tú", "De usted"] },
-    { id: "emoji", kind: "choice", label: "¿Usas emojis?", options: ["Muchos", "Alguno", "Casi nunca"] },
-    { id: "length", kind: "choice", label: "¿Cómo son tus frases?", options: ["Cortas y directas", "Largas y detalladas"] },
-    { id: "doubt", kind: "choice", label: "Si una clienta duda, ¿qué le dirías?", options: ["«Tranquila, empieza por algo pequeño.»", "«Ya lo haces genial, confía en ti.»", "«Vamos paso a paso, yo te ayudo.»"] },
-    { id: "ask", kind: "choice", label: "¿Qué pregunta te gusta más?", options: ["«¿Qué te preguntó un cliente?»", "«¿Qué te hizo sonreír esta semana?»", "«¿Qué has aprendido últimamente?»"] },
-  ] as Question[],
+  title: "Así habla mooisocial con tus clientas",
+  intro: "Toca lo que más te guste. Abajo verás al momento cómo suena.",
+  saved: "¡Guardado!",
+  failed: "No se ha podido guardar.",
+  noKey: "Abre el enlace que te hemos enviado para poder guardar.",
+  preview: "Así sonará",
+  previewQuestion: "La pregunta del día",
+  previewPost: "Una publicación",
+  groups: [
+    { title: "¿Cómo las trata?", questions: [
+      { id: "address", label: "¿De tú o de usted?", options: ["De tú", "De usted"] },
+      { id: "name", label: "¿Las llama por su nombre?", options: ["Siempre", "A veces", "Nunca"] },
+    ] },
+    { title: "¿Cómo suena?", questions: [
+      { id: "tone", label: "Tono", options: ["Cálida, como una amiga", "Tranquila y cuidadosa", "Enérgica y motivadora", "Directa y clara"] },
+      { id: "feminine", label: "¿Cuánto debe notarse que es para mujeres?", options: ["Mucho, muy suave y femenino", "Un poco", "Neutro"] },
+      { id: "humor", label: "Humor", options: ["Mucho", "Un poco", "Nada"] },
+      { id: "emoji", label: "Emojis", options: ["Muchos", "Algunos", "Ninguno"] },
+      { id: "sentences", label: "Frases", options: ["Cortas", "Más largas"] },
+    ] },
+    { title: "¿Cómo pregunta?", questions: [
+      { id: "qlen", label: "Las preguntas son", options: ["Cortas", "Más completas"] },
+      { id: "doubt", label: "Si dudan, dice", options: ["«Tranquila, empieza por algo pequeño.»", "«Ya lo haces muy bien.»", "«Paso a paso, yo te ayudo.»"] },
+      { id: "praise", label: "Piropos y ánimos", options: ["A menudo", "De vez en cuando"] },
+    ] },
+  ] satisfies Group[],
 };
 
 export type CoachText = typeof es;
 
 const en: CoachText = {
-  title: "What are you like as a coach?",
-  intro: "Tap the option that is most like you. No typing.",
-  save: "Save",
-  saved: "Saved! Thank you, Martina.",
-  failed: "It couldn't be saved. Please try again.",
-  questions: [
-    { id: "voice", kind: "choice", label: "How do you sound with your clients?", options: ["Warm and funny", "Calm and careful", "Direct and clear", "Energetic and motivating"] },
-    { id: "humor", kind: "choice", label: "And humour?", options: ["A lot", "A little", "Hardly any"] },
-    { id: "register", kind: "choice", label: "Do you talk to them informally or formally?", options: ["Informally", "Formally"] },
-    { id: "emoji", kind: "choice", label: "Do you use emojis?", options: ["Lots", "A few", "Hardly ever"] },
-    { id: "length", kind: "choice", label: "What are your sentences like?", options: ["Short and direct", "Long and detailed"] },
-    { id: "doubt", kind: "choice", label: "If a client doubts herself, what would you say?", options: ["\"Relax, start with something small.\"", "\"You're already doing great, trust yourself.\"", "\"Let's go step by step, I'll help you.\""] },
-    { id: "ask", kind: "choice", label: "Which question do you like best?", options: ["\"What did a client ask you?\"", "\"What made you smile this week?\"", "\"What have you learned lately?\""] },
+  title: "How mooisocial talks to your clients",
+  intro: "Tap what you like. Below you see right away how it sounds.",
+  saved: "Saved!",
+  failed: "It couldn't be saved.",
+  noKey: "Open the link we sent you so you can save.",
+  preview: "This is how it will sound",
+  previewQuestion: "The question of the day",
+  previewPost: "A post",
+  groups: [
+    { title: "How does it address them?", questions: [
+      { id: "address", label: "Informal or formal?", options: ["Informal", "Formal"] },
+      { id: "name", label: "Does it use their name?", options: ["Always", "Sometimes", "Never"] },
+    ] },
+    { title: "How does it sound?", questions: [
+      { id: "tone", label: "Tone", options: ["Warm, like a friend", "Calm and caring", "Energetic and motivating", "Direct and clear"] },
+      { id: "feminine", label: "How feminine should it feel?", options: ["Very soft and feminine", "A little", "Neutral"] },
+      { id: "humor", label: "Humour", options: ["A lot", "A little", "None"] },
+      { id: "emoji", label: "Emojis", options: ["Lots", "A few", "None"] },
+      { id: "sentences", label: "Sentences", options: ["Short", "Longer"] },
+    ] },
+    { title: "How does it ask?", questions: [
+      { id: "qlen", label: "The questions are", options: ["Short", "More complete"] },
+      { id: "doubt", label: "When they doubt, it says", options: ["\"Relax, start small.\"", "\"You're already doing great.\"", "\"Step by step, I'll help you.\""] },
+      { id: "praise", label: "Compliments and encouragement", options: ["Often", "Now and then"] },
+    ] },
   ],
 };
 
