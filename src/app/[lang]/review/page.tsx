@@ -32,12 +32,36 @@ export default function Page() {
   const [notes, setNotes] = useState<Note[] | null>(null);
   const [failed, setFailed] = useState("");
 
+  // De lijst ververst zichzelf: elke 5 seconden en zodra je terugkomt op dit tabblad.
   useEffect(() => {
-    fetch("/api/review")
-      .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
-      .then(setNotes)
-      .catch((status) => setFailed(status === 401 ? "Please sign in first." : `Could not load the list (${status ?? "no connection"}).`));
+    const load = () =>
+      fetch("/api/review")
+        .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
+        .then((data) => {
+          setNotes(data);
+          setFailed("");
+        })
+        .catch((status) => setFailed(`Could not load the list (${status ?? "no connection"}).`));
+
+    load();
+    const timer = setInterval(load, 5000);
+    const onVisible = () => document.visibilityState === "visible" && load();
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
   }, []);
+
+  // Meteen weg, zonder extra vraag.
+  async function remove(note: Note) {
+    setNotes((current) => current?.filter((n) => n.id !== note.id) ?? null);
+    await fetch("/api/review", {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: note.id }),
+    });
+  }
 
   async function toggle(note: Note) {
     setNotes((current) => current?.map((n) => (n.id === note.id ? { ...n, done: !n.done } : n)) ?? null);
@@ -63,9 +87,14 @@ export default function Page() {
             <strong>{pageName(note.path)}</strong> · {note.width < 640 ? "Phone" : "Computer"} ·{" "}
             {new Date(note.created_at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}
           </p>
-          <Button variant="secondary" className="h-11 self-start rounded-full px-4" onClick={() => toggle(note)}>
-            {note.done ? "Mark as to do" : "Mark as done"}
-          </Button>
+          <div className="flex gap-2">
+            <Button variant="secondary" className="h-11 rounded-full px-4" onClick={() => toggle(note)}>
+              {note.done ? "Mark as to do" : "Mark as done"}
+            </Button>
+            <Button variant="outline" className="h-11 rounded-full px-4 text-[#d93025]" onClick={() => remove(note)}>
+              Delete
+            </Button>
+          </div>
         </article>
       ))}
     </main>

@@ -66,3 +66,15 @@ export async function PATCH(request: Request) {
     return Response.json({ error: "unavailable" }, { status: 503 });
   }
 }
+
+export async function DELETE(request: Request) {
+  const input = z.object({ id: z.number().int() }).safeParse(await request.json().catch(() => null));
+  if (!input.success) return Response.json({ error: "invalid" }, { status: 400 });
+  try {
+    const sql = await connect();
+    await sql`delete from review_notes where id = ${input.data.id}`;
+    return Response.json({ ok: true });
+  } catch {
+    return Response.json({ error: "unavailable" }, { status: 503 });
+  }
+}
