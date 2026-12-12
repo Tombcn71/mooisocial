@@ -42,8 +42,7 @@ export function CoachForm({ text }: { text: CoachText }) {
   function choose(id: string, index: number) {
     const next = { ...settings, [id]: index };
     setSettings(next);
-    if (step < questions.length - 1) setStep(step + 1);
-    else void save(next);
+    setStep(step + 1);
   }
 
   if (status === "saved") {
@@ -59,6 +58,32 @@ export function CoachForm({ text }: { text: CoachText }) {
   }
 
   const question = questions[step];
+
+  // Na de laatste vraag: overzicht en één opslaanknop.
+  if (!question) {
+    return (
+      <div className="flex flex-col gap-5">
+        <h2 className="font-heading text-2xl font-bold text-primary">{text.overview}</h2>
+        <dl className="flex flex-col gap-3">
+          {questions.map((item) => (
+            <div key={item.id} className="rounded-2xl border bg-card p-3">
+              <dt className="text-sm text-muted-foreground">{item.label}</dt>
+              <dd className="text-lg font-semibold">{item.options[settings[item.id]] ?? "–"}</dd>
+            </div>
+          ))}
+        </dl>
+        <Button className="h-14 w-full rounded-full text-lg" disabled={status === "saving"} onClick={() => save(settings)}>
+          {text.save}
+        </Button>
+        <Button variant="ghost" className="h-12 self-center px-3 text-base" onClick={() => setStep(0)}>
+          {text.again}
+        </Button>
+        <p role="alert" className="min-h-6 text-center text-destructive">
+          {status === "failed" ? text.failed : status === "noKey" ? text.noKey : ""}
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col gap-5">
