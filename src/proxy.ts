@@ -22,7 +22,7 @@ function route(request: NextRequest) {
 }
 
 // De app en alles wat AI-kosten maakt is alleen voor ingelogde gebruikers.
-const appPage = /^(?:\/(en|es))?\/(hoy|empezar)(\/|$)/;
+const appPage = /^(?:\/(en|es))?\/(hoy|empezar|coach)(\/|$)/;
 
 export default clerkIsConfigured
   ? clerkMiddleware(async (auth, request) => {
