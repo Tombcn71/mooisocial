@@ -6,7 +6,7 @@ import { useDictation } from "@/components/today/use-dictation";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-const categories = [["design", "Design"], ["text", "Text"], ["function", "Function"]] as const;
+const categories = [["function", "Function"], ["design", "Design"], ["text", "Text"]] as const;
 
 
 // Zwevende knop: Martina geeft per pagina aan wat ze anders wil.
@@ -71,32 +71,35 @@ export function Review() {
       <button
         type="button"
         onClick={open}
-        className="fixed inset-x-0 bottom-4 z-50 mx-auto flex h-14 w-fit items-center gap-2 rounded-full bg-black px-6 text-lg font-bold text-white shadow-2xl ring-2 ring-white motion-safe:animate-float"
+        className="fixed inset-x-0 bottom-4 z-50 mx-auto flex h-14 w-fit items-center gap-2 rounded-full bg-[#1a73e8] px-6 text-lg font-bold text-white shadow-2xl ring-2 ring-white hover:bg-[#1765cc] motion-safe:animate-float"
       >
         <MessageSquare aria-hidden className="size-6" />
-        Comments Martina
+        Feedback Martina
       </button>
 
       <dialog
         ref={dialog}
-        aria-label="Comments Martina"
-        className="m-auto max-h-[calc(100%-2rem)] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-3xl bg-card p-5 text-foreground shadow-2xl backdrop:bg-black/40"
+        aria-label="Feedback Martina"
+        // Een klik naast het venster (op de donkere achtergrond) sluit het.
+        onClick={(event) => event.target === dialog.current && close()}
+        className="m-auto max-h-[calc(100%-2rem)] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-3xl bg-white p-0 text-[#202124] shadow-2xl backdrop:bg-black/40"
       >
-        <div className="flex items-start justify-between gap-3">
-          <h2 className="font-heading text-xl font-bold text-primary">
-            {status === "sent" ? "Thank you!" : "What do you want different on this page?"}
+        <div className="flex items-center justify-between gap-3 bg-[#1a73e8] py-2 pr-2 pl-5 text-white">
+          <h2 className="flex items-center gap-2 font-heading text-lg font-bold">
+            <MessageSquare aria-hidden className="size-6 shrink-0" />
+            {status === "sent" ? "Thank you!" : "Your feedback of this page, please"}
           </h2>
-          <Button variant="ghost" aria-label="Close" className="size-10" onClick={close}>
+          <Button variant="ghost" aria-label="Close" className="size-10 text-white hover:bg-white/20 hover:text-white" onClick={close}>
             <X aria-hidden />
           </Button>
         </div>
 
         {status !== "sent" && (
-          <div className="mt-4 flex flex-col gap-4">
-            <p className="text-muted-foreground">Fill in one, two or all three.</p>
+          <div className="flex flex-col gap-4 p-5">
+            <p className="text-[#5f6368]">Fill in one, two or all three.</p>
             {categories.map(([id, label]) => (
               <div key={id} className="flex flex-col gap-2">
-                <label htmlFor={`review-${id}`} className="text-lg font-semibold">
+                <label htmlFor={`review-${id}`} className="text-lg font-semibold text-[#202124]">
                   {label}
                 </label>
                 <textarea
@@ -106,12 +109,15 @@ export function Review() {
                   value={value(id)}
                   readOnly={dictation.listening && active === id}
                   onChange={(event) => setMessages({ ...messages, [id]: event.target.value })}
-                  className="w-full rounded-2xl border bg-background p-3 text-base focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                  className="w-full rounded-2xl border border-[#dadce0] bg-white p-3 text-base text-[#202124] focus-visible:border-[#1a73e8] focus-visible:ring-3 focus-visible:ring-[#1a73e8]/30 focus-visible:outline-none"
                 />
                 <Button
                   type="button"
                   variant="ghost"
-                  className={cn("h-10 self-start rounded-full px-3 text-sm", dictation.listening && active === id && "bg-accent text-accent-foreground")}
+                  className={cn(
+                    "h-10 self-start rounded-full px-3 text-sm text-[#1a73e8] hover:bg-[#e8f0fe] hover:text-[#1a73e8]",
+                    dictation.listening && active === id && "bg-[#1a73e8] text-white hover:bg-[#1765cc] hover:text-white",
+                  )}
                   onClick={() => toggleMic(id)}
                 >
                   <Mic aria-hidden />
@@ -119,9 +125,9 @@ export function Review() {
                 </Button>
               </div>
             ))}
-            {dictation.error && <p className="text-sm text-destructive">The microphone isn&apos;t available. Please type.</p>}
-            {status === "failed" && <p role="alert" className="text-destructive">It couldn&apos;t be sent. Please try again.</p>}
-            <Button className="h-12 rounded-full text-base" disabled={!ready || status === "busy"} onClick={send}>
+            {dictation.error && <p className="text-sm text-[#d93025]">The microphone isn&apos;t available. Please type.</p>}
+            {status === "failed" && <p role="alert" className="text-[#d93025]">It couldn&apos;t be sent. Please try again.</p>}
+            <Button className="h-12 rounded-full bg-[#1a73e8] text-base text-white hover:bg-[#1765cc]" disabled={!ready || status === "busy"} onClick={send}>
               Send
             </Button>
           </div>
