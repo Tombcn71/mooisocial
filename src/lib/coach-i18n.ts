@@ -4,9 +4,10 @@ export type Group = { title: string; questions: { id: string; label: string; opt
 
 const es = {
   title: "Ajustes de la IA",
-  intro: "Elige cómo habla tu asistente de IA con tus clientas. Abajo ves cómo suena. Al terminar, pulsa Guardar.",
-  save: "Guardar",
-  saved: "¡Guardado!",
+  intro: "Elige cómo habla tu asistente de IA con tus clientas.",
+  back: "Atrás",
+  again: "Cambiar mis respuestas",
+  saved: "¡Listo! Guardado.",
   failed: "No se ha podido guardar.",
   noKey: "Abre el enlace que te hemos enviado para poder guardar.",
   preview: "Así sonará",
@@ -15,7 +16,6 @@ const es = {
   groups: [
     { title: "¿Cómo las trata?", questions: [
       { id: "address", label: "¿De tú o de usted?", options: ["De tú", "De usted"] },
-      { id: "name", label: "¿Las llama por su nombre?", options: ["Siempre", "A veces", "Nunca"] },
     ] },
     { title: "¿Cómo suena?", questions: [
       { id: "tone", label: "Tono", options: ["Cálida, como una amiga", "Tranquila y cuidadosa", "Enérgica y motivadora", "Directa y clara"] },
@@ -25,9 +25,7 @@ const es = {
       { id: "sentences", label: "Frases", options: ["Cortas", "Más largas"] },
     ] },
     { title: "¿Cómo pregunta?", questions: [
-      { id: "qlen", label: "Las preguntas son", options: ["Cortas", "Más completas"] },
       { id: "doubt", label: "Si dudan, dice", options: ["«Tranquila, empieza por algo pequeño.»", "«Ya lo haces muy bien.»", "«Paso a paso, yo te ayudo.»"] },
-      { id: "praise", label: "Piropos y ánimos", options: ["A menudo", "De vez en cuando"] },
     ] },
   ] satisfies Group[],
 };
@@ -36,9 +34,10 @@ export type CoachText = typeof es;
 
 const en: CoachText = {
   title: "AI settings",
-  intro: "Choose how your AI assistant talks to your clients. Below you see how it sounds. When you are done, press Save.",
-  save: "Save",
-  saved: "Saved!",
+  intro: "Choose how your AI assistant talks to your clients.",
+  back: "Back",
+  again: "Change my answers",
+  saved: "Done! Saved.",
   failed: "It couldn't be saved.",
   noKey: "Open the link we sent you so you can save.",
   preview: "This is how it will sound",
@@ -47,7 +46,6 @@ const en: CoachText = {
   groups: [
     { title: "How does it address them?", questions: [
       { id: "address", label: "Informal or formal?", options: ["Informal", "Formal"] },
-      { id: "name", label: "Does it use their name?", options: ["Always", "Sometimes", "Never"] },
     ] },
     { title: "How does it sound?", questions: [
       { id: "tone", label: "Tone", options: ["Warm, like a friend", "Calm and caring", "Energetic and motivating", "Direct and clear"] },
@@ -57,9 +55,7 @@ const en: CoachText = {
       { id: "sentences", label: "Sentences", options: ["Short", "Longer"] },
     ] },
     { title: "How does it ask?", questions: [
-      { id: "qlen", label: "The questions are", options: ["Short", "More complete"] },
       { id: "doubt", label: "When they doubt, it says", options: ["\"Relax, start small.\"", "\"You're already doing great.\"", "\"Step by step, I'll help you.\""] },
-      { id: "praise", label: "Compliments and encouragement", options: ["Often", "Now and then"] },
     ] },
   ],
 };

@@ -16,7 +16,7 @@ export default async function Page({ params }: PageProps<"/[lang]/coach">) {
       </Link>
       <h1 className="font-heading text-2xl font-bold text-primary">{text.title}</h1>
       <p className="text-muted-foreground">{text.intro}</p>
-      <CoachForm text={text} lang={lang} />
+      <CoachForm text={text} />
     </main>
   );
 }
