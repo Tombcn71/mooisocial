@@ -1,6 +1,7 @@
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import { aiClient, MODEL } from "@/lib/ai";
+import { coachStyle } from "@/lib/coach";
 import { templateQuestions } from "@/lib/questions";
 
 const Input = z.object({
@@ -32,7 +33,7 @@ export async function POST(request: Request) {
     const response = await client.messages.parse({
       model: MODEL,
       max_tokens: 4000,
-      system,
+      system: system + (await coachStyle()),
       output_config: { effort: "low", format: zodOutputFormat(Output) },
       messages: [
         {
