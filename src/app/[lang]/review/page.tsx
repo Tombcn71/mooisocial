@@ -14,13 +14,13 @@ const importance: Record<string, string> = { nice: "Nice to have", better: "Shou
 // Alleen voor ingelogde gebruikers: alle ideeën van Martina, in het Engels.
 export default function Page() {
   const [notes, setNotes] = useState<Note[] | null>(null);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState("");
 
   useEffect(() => {
     fetch("/api/review")
-      .then((response) => (response.ok ? response.json() : Promise.reject()))
+      .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
       .then(setNotes)
-      .catch(() => setFailed(true));
+      .catch((status) => setFailed(status === 401 ? "Please sign in first." : `Could not load the list (${status ?? "no connection"}).`));
   }, []);
 
   async function toggle(note: Note) {
@@ -35,7 +35,7 @@ export default function Page() {
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-col gap-4 px-4 py-4">
       <h1 className="font-heading text-2xl font-bold text-primary">To do</h1>
-      {failed && <p role="alert" className="text-destructive">Could not load the list.</p>}
+      {failed && <p role="alert" className="text-destructive">{failed}</p>}
       {notes?.length === 0 && <p>Nothing yet.</p>}
       {notes?.map((note) => (
         <article key={note.id} className={cn("flex flex-col gap-2 rounded-2xl border bg-card p-4", note.done && "opacity-50")}>

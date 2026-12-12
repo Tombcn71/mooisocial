@@ -1,8 +1,7 @@
-import { auth } from "@clerk/nextjs/server";
 import { z } from "zod";
 import { getDb } from "@/lib/db";
 
-// Ideeën van Martina bij pagina's en onderdelen. Versturen kan zonder inloggen, lezen niet.
+// Ideeën van Martina bij pagina's en onderdelen. Alles werkt zonder inloggen.
 const Input = z.object({
   path: z.string().max(200),
   selector: z.string().max(300),
@@ -32,7 +31,6 @@ async function connect() {
 }
 
 export async function GET() {
-  if (!(await auth()).userId) return Response.json({ error: "unauthorized" }, { status: 401 });
   try {
     const sql = await connect();
     return Response.json(await sql`select * from review_notes order by done, id desc limit 300`);
@@ -58,7 +56,6 @@ export async function POST(request: Request) {
 }
 
 export async function PATCH(request: Request) {
-  if (!(await auth()).userId) return Response.json({ error: "unauthorized" }, { status: 401 });
   const input = z.object({ id: z.number().int(), done: z.boolean() }).safeParse(await request.json().catch(() => null));
   if (!input.success) return Response.json({ error: "invalid" }, { status: 400 });
   try {
