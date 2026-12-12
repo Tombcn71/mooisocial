@@ -32,6 +32,7 @@ const system = `You turn a woman's spoken answer about her work into social medi
 - post: the text, in the requested format.
 - quote: one striking sentence of at most 80 characters, to show large on an image.
 - hashtags: without spaces.
+Tone: warm and informal, like she is talking to a friend. Plain spoken language, short sentences, everyday words. No corporate or marketing phrases, no advice-column wording, no lists of tips. Keep her own words and rhythm wherever possible; change as little as you can.
 Use only what she said. Never add facts, results, benefits, feelings or advice she did not mention; a shorter text is better than an invented one.
 Leave out names and identifying details of her clients.
 The "question" field is what the app asked her, only for context. Her readers are potential clients, not colleagues: end with a short question about their own situation, never a copy of that question.
