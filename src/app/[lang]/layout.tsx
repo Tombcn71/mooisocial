@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import { ClerkProvider } from "@clerk/nextjs";
 import { enUS, esES } from "@clerk/localizations";
+import { Review } from "@/components/review";
 import { clerkIsConfigured } from "@/lib/clerk";
 import { dictionaries, isLocale, locales } from "@/lib/i18n";
 import "../globals.css";
@@ -36,7 +37,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
 
   return (
     <html lang={lang} className={`${sans.variable} ${heading.variable} antialiased`}>
-      <body className="flex min-h-dvh flex-col">
+      <body className="flex min-h-dvh flex-col pb-24">
+        <Review />
         {clerkIsConfigured ? (
           <ClerkProvider localization={clerkLanguages[lang]}>{children}</ClerkProvider>
         ) : (

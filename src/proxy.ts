@@ -28,7 +28,7 @@ export default clerkIsConfigured
   ? clerkMiddleware(async (auth, request) => {
       const { pathname } = request.nextUrl;
       // De coachpagina werkt zonder inloggen.
-      const isApi = pathname.startsWith("/api/") && !pathname.startsWith("/api/coach");
+      const isApi = pathname.startsWith("/api/") && !pathname.startsWith("/api/coach") && !pathname.startsWith("/api/review");
       const page = pathname.match(appPage);
 
       if ((isApi || page) && !(await auth()).userId) {
