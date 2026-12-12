@@ -11,8 +11,6 @@ const es = {
   saved: "¡Guardado! Gracias, Martina.",
   failed: "No se ha podido guardar. Inténtalo otra vez.",
   questions: [
-    { id: "who", kind: "text", label: "¿A qué se dedican tus clientas?", placeholder: "Por ejemplo: peluquería, nutrición, tienda online" },
-    { id: "goal", kind: "text", label: "¿Qué quieren conseguir cuando publican?", placeholder: "Más clientes, que las conozcan, ganar confianza…" },
     { id: "ask", kind: "text", label: "¿Qué preguntas les haces tú para que se abran?", placeholder: "Tal como se las harías" },
     { id: "topics", kind: "text", label: "¿De qué cosas quieres que hablen en sus publicaciones?" },
     { id: "hard", kind: "text", label: "¿Qué les da más miedo o vergüenza contar?" },
@@ -32,8 +30,6 @@ const en: CoachText = {
   saved: "Saved! Thank you, Martina.",
   failed: "It couldn't be saved. Please try again.",
   questions: [
-    { id: "who", kind: "text", label: "What do your clients do for a living?", placeholder: "For example: hairdresser, nutritionist, online shop" },
-    { id: "goal", kind: "text", label: "What do they want to achieve by posting?", placeholder: "More clients, being known, building trust…" },
     { id: "ask", kind: "text", label: "What questions do you ask them to make them open up?", placeholder: "Just as you would ask them" },
     { id: "topics", kind: "text", label: "What do you want them to talk about in their posts?" },
     { id: "hard", kind: "text", label: "What are they most afraid or embarrassed to share?" },
