@@ -22,20 +22,21 @@ function route(request: NextRequest) {
 }
 
 // De app en alles wat AI-kosten maakt is alleen voor ingelogde gebruikers.
-const appPage = /^(?:\/(en|es))?\/(hoy|empezar)(\/|$)/;
+// Inloggen met Google is verplicht voor de dagelijkse vraag. De onboarding en de eerste vragen blijven open.
+const appPage = /^(?:\/(en|es))?\/hoy(\/|$)/;
+const protectedApi = /^\/api\/(post|photos)(\/|$)/;
 
 export default clerkIsConfigured
   ? clerkMiddleware(async (auth, request) => {
       const { pathname } = request.nextUrl;
-      // De coachpagina werkt zonder inloggen.
-      const isApi = pathname.startsWith("/api/") && !pathname.startsWith("/api/review");
+      const isApi = protectedApi.test(pathname);
       const page = pathname.match(appPage);
 
-      // Inloggen is voor nu niet verplicht; zet REQUIRE_LOGIN=true om het weer aan te zetten.
       if (process.env.REQUIRE_LOGIN === "true" && (isApi || page) && !(await auth()).userId) {
         if (isApi) return Response.json({ error: "unauthorized" }, { status: 401 });
         const url = new URL(href(page![1] === "en" ? "en" : "es", "/aanmelden"), request.url);
         url.searchParams.set("redirect_url", request.url);
+        url.searchParams.set("save", "1");
         return NextResponse.redirect(url);
       }
       return route(request);

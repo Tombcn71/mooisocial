@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { ColorPicker } from "@/components/color-picker";
@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { href, type Locale } from "@/lib/i18n";
 import type { OnboardingText } from "@/lib/onboarding-i18n";
 import { PROFILE_KEY } from "@/lib/profile";
-import { saveRemote } from "@/lib/sync";
+import { loadRemote, saveRemote } from "@/lib/sync";
 import { cn } from "@/lib/utils";
 
 const fields = ["name", "profession", "audience", "colors"] as const;
@@ -22,6 +22,19 @@ export function Onboarding({ lang, text }: { lang: Locale; text: OnboardingText 
   const [failed, setFailed] = useState(false);
 
   const [colors, setColors] = useState<string[]>([]);
+
+  // Wie al is ingelogd en haar gegevens heeft, gaat direct naar de dagelijkse vraag.
+  useEffect(() => {
+    loadRemote().then((data) => {
+      if (!data?.profile) return;
+      try {
+        localStorage.setItem(PROFILE_KEY, data.profile);
+      } catch {
+        // Opslag geblokkeerd: de server heeft het profiel toch.
+      }
+      router.replace(href(lang, "/hoy"));
+    });
+  }, [lang, router]);
 
   const field = fields[step];
   const value = field === "colors" ? "" : values[field];
@@ -46,7 +59,8 @@ export function Onboarding({ lang, text }: { lang: Locale; text: OnboardingText 
       const profile = JSON.stringify({ ...values, name: values.name.trim(), questions, colors });
       localStorage.setItem(PROFILE_KEY, profile);
       await saveRemote("profile", profile);
-      router.push(href(lang, "/hoy"));
+      // Na de onboarding vragen we pas om Google, zodat haar gegevens bewaard blijven.
+      router.push(`${href(lang, "/aanmelden")}?save=1&redirect_url=${encodeURIComponent(href(lang, "/hoy"))}`);
       // Next.js bewaart dit scherm: maak het leeg voor een volgende persoon.
       setStep(0);
       setValues({ name: "", profession: "", audience: "" });
