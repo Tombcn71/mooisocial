@@ -13,7 +13,7 @@ import { href, type Dictionary, type Locale } from "@/lib/i18n";
 import { parseProfile, PROFILE_KEY, type Profile } from "@/lib/profile";
 import { photoText } from "@/lib/photo-text";
 import { storeWeek, usePhotoWeek } from "@/lib/photos";
-import { loadRemote } from "@/lib/sync";
+import { loadRemote, saveRemote } from "@/lib/sync";
 import type { TodayText } from "@/lib/today-i18n";
 import { cn } from "@/lib/utils";
 
@@ -44,17 +44,22 @@ function readProfile() {
   }
 }
 
-// Haalt haar gegevens op en zet ze op dit toestel, ook als hier eerder iemand anders was.
+// Haalt haar gegevens op en vult dit toestel aan. Wat al op dit toestel staat, wordt nooit gewist:
+// is de server leeg, dan sturen we juist onze eigen gegevens erheen.
 async function sync() {
   const data = await loadRemote();
   if (!data) return;
   try {
     if (data.profile) localStorage.setItem(PROFILE_KEY, data.profile);
-    else localStorage.removeItem(PROFILE_KEY);
+    else {
+      const local = localStorage.getItem(PROFILE_KEY);
+      if (local) void saveRemote("profile", local);
+    }
   } catch {
     return;
   }
-  storeWeek(parseProfile(data.profile ?? null)?.name ?? "demo", data.photos);
+  const name = parseProfile(localStorage.getItem(PROFILE_KEY))?.name ?? "demo";
+  if (data.photos) storeWeek(name, data.photos);
 }
 
 export function TodayScreen(props: Props) {
