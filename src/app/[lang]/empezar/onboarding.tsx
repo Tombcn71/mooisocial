@@ -95,6 +95,8 @@ export function Onboarding({ lang, text }: { lang: Locale; text: OnboardingText 
         </>
       )}
 
+      {field === "profession" && <p className="-mt-3 text-muted-foreground">{text.pickOrType}</p>}
+
       {field === "profession" && (
         <div className="flex flex-wrap gap-2">
           {text.suggestions.map((suggestion) => (
@@ -108,6 +110,17 @@ export function Onboarding({ lang, text }: { lang: Locale; text: OnboardingText 
               {suggestion}
             </Button>
           ))}
+          <Button
+            type="button"
+            variant="outline"
+            className="h-12 rounded-full border-dashed px-5 text-base"
+            onClick={() => {
+              if (text.suggestions.includes(value)) setValues({ ...values, profession: "" });
+              document.getElementById("answer")?.focus();
+            }}
+          >
+            {text.other}
+          </Button>
         </div>
       )}
       {field === "audience" && <p className="text-muted-foreground">{text.optional}</p>}
