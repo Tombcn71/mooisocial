@@ -11,7 +11,7 @@ export function Magic({ label }: { label: string }) {
   return (
     <div
       role="status"
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-8 bg-white p-6 text-primary motion-safe:animate-in motion-safe:fade-in"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-8 bg-white p-6 text-foreground motion-safe:animate-in motion-safe:fade-in"
     >
       <div className="relative flex size-56 items-center justify-center" aria-hidden>
         <span className="absolute inset-6 rounded-full border-8 border-secondary border-t-accent motion-safe:animate-spin" />
@@ -19,7 +19,7 @@ export function Magic({ label }: { label: string }) {
         {sparkles.map((position) => (
           <Sparkles
             key={position}
-            className={`absolute text-accent motion-safe:animate-ping ${position}`}
+            className={`absolute text-foreground motion-safe:animate-ping ${position}`}
           />
         ))}
       </div>

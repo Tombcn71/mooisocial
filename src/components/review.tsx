@@ -1,16 +1,37 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { MessageSquare, Mic, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, MessageSquare, Mic, X } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useDictation } from "@/components/today/use-dictation";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+
+// De volgorde waarin Martina door de app loopt.
+const steps = ["", "/empezar", "/hoy"];
+
+function Arrow({ href, label, icon: Icon }: { href?: string; label: string; icon: typeof ChevronLeft }) {
+  const style = "flex size-12 shrink-0 items-center justify-center rounded-full bg-[#1a73e8] text-white shadow-2xl ring-2 ring-white hover:bg-[#1765cc]";
+  if (!href) return <span aria-hidden className="size-12 shrink-0" />;
+  return (
+    <Link href={href} aria-label={label} className={cn("pointer-events-auto", style)}>
+      <Icon aria-hidden className="size-7" />
+    </Link>
+  );
+}
 
 const categories = [["function", "Function"], ["design", "Design"], ["text", "Text"]] as const;
 
 
 // Zwevende knop: Martina geeft per pagina aan wat ze anders wil.
 export function Review() {
+  const pathname = usePathname();
+  const english = pathname === "/en" || pathname.startsWith("/en/");
+  const here = steps.indexOf((english ? pathname.slice(3) : pathname).replace(/\/$/, ""));
+  const link = (index: number) => (index >= 0 && index < steps.length ? `${english ? "/en" : ""}${steps[index]}` || "/" : undefined);
+  const previous = here >= 0 ? link(here - 1) : undefined;
+  const next = here >= 0 ? link(here + 1) : undefined;
   const dialog = useRef<HTMLDialogElement>(null);
   const [messages, setMessages] = useState<Record<string, string>>({});
   const [active, setActive] = useState("");
@@ -68,14 +89,18 @@ export function Review() {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={open}
-        className="fixed inset-x-0 bottom-4 z-50 mx-auto flex h-14 w-fit items-center gap-2 rounded-full bg-[#1a73e8] px-6 text-lg font-bold text-white shadow-2xl ring-2 ring-white hover:bg-[#1765cc] motion-safe:animate-float"
-      >
-        <MessageSquare aria-hidden className="size-6" />
-        Feedback Martina
-      </button>
+      <div className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex items-center justify-center gap-2 motion-safe:animate-float">
+        <Arrow href={previous} label="Previous page" icon={ChevronLeft} />
+        <button
+          type="button"
+          onClick={open}
+          className="pointer-events-auto flex h-12 items-center gap-2 rounded-full bg-[#1a73e8] px-4 text-base font-bold whitespace-nowrap text-white shadow-2xl ring-2 ring-white hover:bg-[#1765cc]"
+        >
+          <MessageSquare aria-hidden className="size-6" />
+          Feedback Martina
+        </button>
+        <Arrow href={next} label="Next page" icon={ChevronRight} />
+      </div>
 
       <dialog
         ref={dialog}
@@ -85,7 +110,7 @@ export function Review() {
         className="m-auto max-h-[calc(100%-2rem)] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-3xl bg-white p-0 text-[#202124] shadow-2xl backdrop:bg-black/40"
       >
         <div className="flex items-center justify-between gap-3 bg-[#1a73e8] py-2 pr-2 pl-5 text-white">
-          <h2 className="flex items-center gap-2 font-heading text-lg font-bold">
+          <h2 className="flex items-center gap-2 font-heading text-lg font-black">
             <MessageSquare aria-hidden className="size-6 shrink-0" />
             {status === "sent" ? "Thank you!" : "Your feedback of this page, please"}
           </h2>

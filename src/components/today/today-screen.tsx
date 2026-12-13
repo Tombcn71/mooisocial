@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import Link from "next/link";
 import { Check, Keyboard, Mic, RefreshCw } from "lucide-react";
 import { PhotoHomework } from "@/components/today/photo-homework";
 import { Results } from "@/components/today/results";
@@ -8,7 +9,7 @@ import { useDictation } from "@/components/today/use-dictation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { cleanColors } from "@/lib/brand";
-import type { Dictionary, Locale } from "@/lib/i18n";
+import { href, type Dictionary, type Locale } from "@/lib/i18n";
 import { parseProfile, PROFILE_KEY, type Profile } from "@/lib/profile";
 import { photoText } from "@/lib/photo-text";
 import { storeWeek, usePhotoWeek } from "@/lib/photos";
@@ -70,10 +71,11 @@ export function TodayScreen(props: Props) {
 
 function Today({ lang, text, post, profile }: Props & { profile: Profile | null }) {
   const questions = profile?.questions ?? text.questions;
-  const greeting = profile ? text.greeting.replace("Carmen", () => profile.name) : text.greeting;
+  // Zonder profiel tonen we geen verzonnen naam, maar vragen we er een.
+  const greeting = profile ? text.greeting.replace("Carmen", () => profile.name) : text.greetingNoName;
   const author = profile
     ? { ...post, author: profile.name, role: profile.profession }
-    : post;
+    : { ...post, author: text.yourName, role: "" };
   // Elke dag begint bij de volgende vraag.
   const today = useSyncExternalStore(noSubscribe, currentDay, () => 0);
   const [skipped, setSkipped] = useState(0);
@@ -131,7 +133,14 @@ function Today({ lang, text, post, profile }: Props & { profile: Profile | null 
   return (
     <div className="flex flex-col gap-6">
       {!recording && (
-        <h1 className="font-heading text-3xl font-bold text-primary">{greeting}</h1>
+        <>
+          <h1 className="font-heading text-3xl font-black text-foreground">{greeting}</h1>
+          {!profile && (
+            <Link href={href(lang, "/empezar")} className="-mt-3 text-lg font-semibold text-foreground underline">
+              {text.startHere}
+            </Link>
+          )}
+        </>
       )}
 
       {!recording && pending > 0 && (
@@ -142,7 +151,7 @@ function Today({ lang, text, post, profile }: Props & { profile: Profile | null 
 
       <Card>
         <CardContent className="flex flex-col gap-3">
-          <p className="text-sm font-semibold text-accent">{text.label}</p>
+          <p className="text-sm font-semibold text-foreground">{text.label}</p>
           <p className="font-heading text-2xl leading-snug font-semibold">
             {question}
           </p>
@@ -239,7 +248,7 @@ function Today({ lang, text, post, profile }: Props & { profile: Profile | null 
         <h2 className="font-semibold">{text.week}</h2>
         <div className="flex gap-3" aria-hidden>
           {week.map((ready, index) => (
-            <span key={index} className={cn("size-4 rounded-full", ready ? "bg-primary" : "bg-border")} />
+            <span key={index} className={cn("size-4 rounded-full", ready ? "bg-accent" : "bg-border")} />
           ))}
         </div>
         <p className="text-sm text-muted-foreground">{text.weekCount}</p>

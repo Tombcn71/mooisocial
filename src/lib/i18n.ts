@@ -7,22 +7,16 @@ export function isLocale(value: string): value is Locale {
 
 const en = {
   "meta": {
-    "title": "mooisocial · Talk and post",
-    "description": "Your post in a minute, in your own voice."
+    "title": "mooi.social · Your knowledge. Your voice.",
+    "description": "Create content that sounds like you."
   },
   "login": "Log in",
-  "hero": {
-    "badge": "Powered by AI, in your own words",
-    "before": "You've already ",
-    "highlight": "said your best posts",
-    "text": "One question a day. You talk, AI writes your post.",
-    "cta": "Get started"
-  },
+  "hero": {"badge": "Human first. AI in service of your voice.", "lines": ["Your knowledge.", "Your voice.", "Your impact."], "text": "Create content that sounds like you.", "cta": "Find your voice"},
   "demo": {
     "label": "Example conversation",
     "you": "You",
     "listening": "You talk…",
-    "thinking": "mooisocial is thinking…",
+    "thinking": "mooi.social is thinking…",
     "done": "Your post is ready",
     "replay": "Play again",
     "pause": "Pause",
@@ -47,11 +41,11 @@ const en = {
     "steps": [["1. Question", "One a day, about your work."], ["2. Talk", "Say it your way."], ["3. Post", "Ready to share."]]
   },
   "closing": {
-    "title": "No tech skills needed.",
-    "text": "Nothing is posted without your approval.",
-    "cta": "Start a conversation"
+    "title": "Don't create more. Create meaning.",
+    "text": "AI supports your creativity. You own the final message.",
+    "cta": "Find your voice"
   },
-  "footer": "mooisocial — for women in business",
+  "footer": "mooi.social — for women in business",
   "authMissing": "Login isn't connected yet. Add the Clerk keys to .env.local.",
   "language": "Language"
 };
@@ -60,22 +54,16 @@ export type Dictionary = typeof en;
 
 const es: Dictionary = {
   "meta": {
-    "title": "mooisocial · Habla y publica",
-    "description": "Tu publicación en un minuto, con tu voz."
+    "title": "mooi.social · Tu conocimiento. Tu voz.",
+    "description": "Crea contenido que suene a ti."
   },
   "login": "Iniciar sesión",
-  "hero": {
-    "badge": "Con IA, con tus propias palabras",
-    "before": "Tus mejores publicaciones ya las has ",
-    "highlight": "contado",
-    "text": "Una pregunta al día. Tú hablas, la IA escribe tu publicación.",
-    "cta": "Empieza ahora"
-  },
+  "hero": {"badge": "Las personas primero. La IA al servicio de tu voz.", "lines": ["Tu conocimiento.", "Tu voz.", "Tu impacto."], "text": "Crea contenido que suene a ti.", "cta": "Encuentra tu voz"},
   "demo": {
     "label": "Conversación de ejemplo",
     "you": "Tú",
     "listening": "Tú hablas…",
-    "thinking": "mooisocial está pensando…",
+    "thinking": "mooi.social está pensando…",
     "done": "Tu publicación está lista",
     "replay": "Ver otra vez",
     "pause": "Pausar",
@@ -100,11 +88,11 @@ const es: Dictionary = {
     "steps": [["1. Pregunta", "Una al día, sobre tu trabajo."], ["2. Habla", "Cuéntalo a tu manera."], ["3. Publica", "Lista para compartir."]]
   },
   "closing": {
-    "title": "Sin complicaciones.",
-    "text": "No se publica nada sin tu aprobación.",
-    "cta": "Empieza una conversación"
+    "title": "No crees más. Crea significado.",
+    "text": "La IA apoya tu creatividad. El mensaje final es tuyo.",
+    "cta": "Encuentra tu voz"
   },
-  "footer": "mooisocial — para mujeres emprendedoras",
+  "footer": "mooi.social — para mujeres emprendedoras",
   "authMissing": "El inicio de sesión aún no está conectado. Añade las claves de Clerk en .env.local.",
   "language": "Idioma"
 };

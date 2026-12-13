@@ -71,7 +71,7 @@ export function Onboarding({ lang, text }: { lang: Locale; text: OnboardingText 
         {text.step} {step + 1} {text.of} {fields.length}
       </p>
 
-      <label htmlFor="answer" className="font-heading text-3xl font-bold text-primary">
+      <label htmlFor="answer" className="font-heading text-3xl font-black text-foreground">
         {text[field]}
       </label>
       {field !== "colors" && (

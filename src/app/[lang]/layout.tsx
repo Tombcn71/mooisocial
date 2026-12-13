@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
+import { Suspense } from "react";
+import { Lato } from "next/font/google";
 import { notFound } from "next/navigation";
 import { ClerkProvider } from "@clerk/nextjs";
 import { enUS, esES } from "@clerk/localizations";
@@ -8,8 +9,7 @@ import { clerkIsConfigured } from "@/lib/clerk";
 import { dictionaries, isLocale, locales } from "@/lib/i18n";
 import "../globals.css";
 
-const sans = Plus_Jakarta_Sans({ variable: "--font-sans", subsets: ["latin"] });
-const heading = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"] });
+const sans = Lato({ variable: "--font-sans", subsets: ["latin"], weight: ["400", "700", "900"] });
 
 const clerkLanguages = { es: esES, en: enUS };
 
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   // Dit toont WhatsApp, LinkedIn en dergelijke boven een gedeelde link.
   return {
     ...meta,
-    openGraph: { ...meta, images, siteName: "mooisocial", type: "website", locale: lang === "es" ? "es_ES" : "en_GB" },
+    openGraph: { ...meta, images, siteName: "mooi.social", type: "website", locale: lang === "es" ? "es_ES" : "en_GB" },
     twitter: { card: "summary_large_image", ...meta, images },
   };
 }
@@ -36,9 +36,11 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   if (!isLocale(lang)) notFound();
 
   return (
-    <html lang={lang} className={`${sans.variable} ${heading.variable} antialiased`}>
+    <html lang={lang} className={`${sans.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col pb-24">
-        <Review />
+        <Suspense>
+          <Review />
+        </Suspense>
         {clerkIsConfigured ? (
           <ClerkProvider localization={clerkLanguages[lang]}>{children}</ClerkProvider>
         ) : (

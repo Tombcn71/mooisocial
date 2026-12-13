@@ -36,7 +36,7 @@ function toFile(dataUrl: string) {
   const [head, body] = dataUrl.split(",");
   const type = head.slice(5, head.indexOf(";"));
   const bytes = Uint8Array.from(atob(body), (c) => c.charCodeAt(0));
-  return new File([bytes], `mooisocial.${type === "image/png" ? "png" : "jpg"}`, { type });
+  return new File([bytes], `mooi.social.${type === "image/png" ? "png" : "jpg"}`, { type });
 }
 
 type Share = {

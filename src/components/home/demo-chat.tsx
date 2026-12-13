@@ -29,18 +29,22 @@ export function DemoChat({ text }: { text: Dictionary["demo"] }) {
 
   const talking = stage === 1;
   const channel = channels[stage - POST];
-  const image = (
-    <div className="flex min-h-0 flex-1 items-center bg-linear-to-br from-primary to-accent p-4">
-      <p className="font-heading text-lg leading-tight font-bold text-primary-foreground">
-        {text.quote}
-      </p>
+  // In het voorbeeld laten we elk kanaal in een eigen frisse kleur zien.
+  const fresh = {
+    linkedin: "from-[#ee8071] to-[#f1dde5]",
+    instagram: "from-[#dbf466] to-[#f6f3eb]",
+    facebook: "from-[#f1dde5] to-[#ffd84a]",
+  };
+  const image = channel && (
+    <div className={cn("flex min-h-0 flex-1 items-center bg-linear-to-br p-4", fresh[channel])}>
+      <p className="font-heading text-lg leading-tight font-black text-[#202020]">{text.quote}</p>
     </div>
   );
 
   return (
     <div className="mx-auto w-full max-w-xs rounded-[2.5rem] border-8 border-foreground bg-background shadow-2xl">
       <div className="flex h-[32rem] flex-col gap-3 overflow-hidden rounded-[2rem] p-3">
-        <p className="text-center font-heading text-lg font-bold text-primary">mooisocial</p>
+        <p className="text-center font-heading text-lg font-black text-foreground">mooi.social</p>
 
         {stage < 2 && (
           <>
@@ -68,7 +72,7 @@ export function DemoChat({ text }: { text: Dictionary["demo"] }) {
         )}
 
         {stage === 2 && (
-          <div className="flex flex-1 flex-col items-center justify-center gap-6 rounded-3xl bg-white p-4 text-primary">
+          <div className="flex flex-1 flex-col items-center justify-center gap-6 rounded-3xl bg-white p-4 text-foreground">
             <div className="relative flex size-28 items-center justify-center" aria-hidden>
               <span className="absolute inset-0 rounded-full border-4 border-secondary border-t-accent motion-safe:animate-spin" />
               <Sparkles className="size-12 motion-safe:animate-pulse" />

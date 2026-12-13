@@ -37,13 +37,13 @@ export function Pricing({ lang }: { lang: Locale }) {
 
   return (
     <section className="flex flex-col gap-8">
-      <h2 className="font-heading text-4xl font-bold text-primary">{t.title}</h2>
+      <h2 className="font-heading text-4xl font-black text-foreground">{t.title}</h2>
       <div className="grid gap-6 md:grid-cols-3">
         {t.plans.map((plan, index) => (
           <Card key={plan.name} className={cn(index === 1 && "ring-4 ring-accent")}>
             <CardHeader>
-              <CardTitle className="text-2xl text-primary">{plan.name}</CardTitle>
-              <p className="font-heading text-4xl font-bold">
+              <CardTitle className="text-2xl text-foreground">{plan.name}</CardTitle>
+              <p className="font-heading text-4xl font-black">
                 {plan.price}
                 <span className="text-base font-normal text-muted-foreground">{t.month}</span>
               </p>

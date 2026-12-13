@@ -74,12 +74,12 @@ export default function Page() {
 
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-col gap-4 px-4 py-4">
-      <h1 className="font-heading text-2xl font-bold text-primary">To do</h1>
+      <h1 className="font-heading text-2xl font-black text-foreground">To do</h1>
       {failed && <p role="alert" className="text-destructive">{failed}</p>}
       {notes?.length === 0 && <p>Nothing yet.</p>}
       {notes?.map((note) => (
         <article key={note.id} className={cn("flex flex-col gap-2 rounded-2xl border bg-card p-4", note.done && "opacity-50")}>
-          <p className="text-sm font-semibold text-accent">
+          <p className="text-sm font-semibold text-foreground">
             {note.category} · {importance[note.importance] ?? note.importance}
           </p>
           <p className="text-lg font-semibold">{note.message}</p>

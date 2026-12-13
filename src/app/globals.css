@@ -7,7 +7,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
-  --font-heading: var(--font-bricolage);
+  --font-heading: var(--font-sans);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -44,25 +44,25 @@
 }
 
 :root {
-  --background: oklch(0.975 0.013 80);
-  --foreground: oklch(0.25 0.045 340);
-  --card: oklch(0.995 0.005 80);
-  --card-foreground: oklch(0.25 0.045 340);
-  --popover: oklch(0.995 0.005 80);
-  --popover-foreground: oklch(0.25 0.045 340);
-  --primary: oklch(0.36 0.11 345);
-  --primary-foreground: oklch(0.98 0.01 80);
-  --secondary: oklch(0.93 0.03 65);
-  --secondary-foreground: oklch(0.25 0.045 340);
-  --muted: oklch(0.945 0.02 75);
-  --muted-foreground: oklch(0.46 0.035 340);
-  --accent: oklch(0.55 0.14 40);
-  --accent-foreground: oklch(0.99 0.005 80);
-  --destructive: oklch(0.55 0.2 27);
-  --border: oklch(0.88 0.025 70);
-  --input: oklch(0.88 0.025 70);
-  --ring: oklch(0.55 0.14 40);
-  --radius: 1rem;
+  --background: #f4f1e8;
+  --foreground: #111111;
+  --card: #faf8f2;
+  --card-foreground: #111111;
+  --popover: #faf8f2;
+  --popover-foreground: #111111;
+  --primary: #111111;
+  --primary-foreground: #f4f1e8;
+  --secondary: #e9e5d8;
+  --secondary-foreground: #111111;
+  --muted: #e9e5d8;
+  --muted-foreground: #585650;
+  --accent: #ffd84a;
+  --accent-foreground: #111111;
+  --destructive: #d93025;
+  --border: #dcd8ca;
+  --input: #dcd8ca;
+  --ring: #111111;
+  --radius: 1.25rem;
 }
 
 @layer base {

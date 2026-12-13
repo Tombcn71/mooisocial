@@ -28,7 +28,7 @@ export function Faq({ lang }: { lang: Locale }) {
 
   return (
     <section className="mx-auto flex w-full max-w-3xl flex-col gap-4">
-      <h2 className="font-heading text-2xl sm:text-4xl font-bold text-primary">{t.title}</h2>
+      <h2 className="font-heading text-2xl sm:text-4xl font-black text-foreground">{t.title}</h2>
       {t.items.map(([question, answer]) => (
         <details key={question} className="rounded-2xl border bg-card">
           <summary className="cursor-pointer p-4 text-base sm:p-5 sm:text-xl font-semibold">{question}</summary>

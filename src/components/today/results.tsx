@@ -132,7 +132,7 @@ export function Results({ lang, text, author, story, question, profession, color
     return (
       <div className="flex flex-col gap-4">
         {magic}
-        <h1 className="font-heading text-2xl font-bold text-primary">{t.followTitle}</h1>
+        <h1 className="font-heading text-2xl font-black text-foreground">{t.followTitle}</h1>
         {t.follow.map((label, index) => (
           <label key={label} className="flex flex-col gap-2 text-lg font-semibold">
             {label}
@@ -225,12 +225,12 @@ export function Results({ lang, text, author, story, question, profession, color
         />
       ) : view === "article" ? (
         <article className="overflow-hidden rounded-xl border bg-white text-neutral-900 shadow-2xl">
-          <div className={cn("relative flex aspect-video items-end p-6 font-heading text-2xl font-bold", isLight(colors) ? "text-neutral-900" : "text-white")}>
+          <div className={cn("relative flex aspect-video items-end p-6 font-heading text-2xl font-black", isLight(colors) ? "text-neutral-900" : "text-white")}>
             <BrandBackground colors={colors} />
             <span className="relative">{draft.quote}</span>
           </div>
           <div className="flex flex-col gap-3 p-5 leading-relaxed">
-            <h2 className="font-heading text-2xl font-bold">{title?.replace(/^#+\s*/, "")}</h2>
+            <h2 className="font-heading text-2xl font-black">{title?.replace(/^#+\s*/, "")}</h2>
             <p className="text-sm text-neutral-500">{author.author}</p>
             {body.map((line, index) =>
               line.startsWith("## ") ? (

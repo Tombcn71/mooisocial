@@ -2,6 +2,9 @@ import type { Locale } from "@/lib/i18n";
 
 const es = {
   greeting: "Hola, Carmen ☀️",
+  greetingNoName: "¡Hola! ☀️",
+  yourName: "Tu nombre",
+  startHere: "Cuéntanos cómo te llamas",
   label: "La pregunta de hoy",
   questions: [
     "¿Qué te preguntó un cliente esta semana?",
@@ -38,6 +41,9 @@ export type TodayText = typeof es;
 
 const en: TodayText = {
   greeting: "Hi, Carmen ☀️",
+  greetingNoName: "Hi! ☀️",
+  yourName: "Your name",
+  startHere: "Tell us your name",
   label: "Today's question",
   questions: [
     "What did a client ask you this week?",

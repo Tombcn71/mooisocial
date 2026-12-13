@@ -34,7 +34,7 @@ export function PostPreview({ text, onReplay, channel = "linkedin", colors = DEF
   return (
     <div className="mx-auto flex w-full max-w-md min-w-0 flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-        <p className="flex items-center gap-2 font-semibold text-primary" role="status">
+        <p className="flex items-center gap-2 font-semibold text-foreground" role="status">
           <CircleCheck aria-hidden className="size-5 text-accent" />
           {text.done}
         </p>
@@ -81,7 +81,7 @@ export function PostPreview({ text, onReplay, channel = "linkedin", colors = DEF
             <>
           <BrandBackground colors={colors} />
           <Quote aria-hidden className="relative size-10 opacity-60" />
-          <p className="relative font-heading text-3xl leading-tight font-bold text-balance">{text.quote}</p>
+          <p className="relative font-heading text-3xl leading-tight font-black text-balance">{text.quote}</p>
           <p className="relative text-sm font-medium opacity-80">{text.author}</p>
             </>
           )}

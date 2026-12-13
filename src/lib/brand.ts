@@ -1,9 +1,9 @@
-export const DEFAULT_COLORS = ["#641e49", "#b4502a"];
+export const DEFAULT_COLORS = ["#ee8071", "#f1dde5"];
 export const MAX_COLORS = 3;
 
 export const PALETTE = [
-  "#641e49", "#b4502a", "#c2185b", "#e8a0a0", "#e0a526",
-  "#2f6b4f", "#1f7a8c", "#1d3557", "#222222", "#e9dcc9",
+  "#ee8071", "#f1dde5", "#dbf466", "#ffd84a", "#f4f1e8",
+  "#909c70", "#153f50", "#1f7a8c", "#e17d36", "#111111",
 ];
 
 export function cleanColors(value: unknown): string[] {

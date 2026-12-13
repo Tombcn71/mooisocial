@@ -31,7 +31,8 @@ export default clerkIsConfigured
       const isApi = pathname.startsWith("/api/") && !pathname.startsWith("/api/review");
       const page = pathname.match(appPage);
 
-      if ((isApi || page) && !(await auth()).userId) {
+      // Inloggen is voor nu niet verplicht; zet REQUIRE_LOGIN=true om het weer aan te zetten.
+      if (process.env.REQUIRE_LOGIN === "true" && (isApi || page) && !(await auth()).userId) {
         if (isApi) return Response.json({ error: "unauthorized" }, { status: 401 });
         const url = new URL(href(page![1] === "en" ? "en" : "es", "/aanmelden"), request.url);
         url.searchParams.set("redirect_url", request.url);
