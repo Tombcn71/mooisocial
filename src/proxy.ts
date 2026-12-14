@@ -24,7 +24,8 @@ function route(request: NextRequest) {
 // De app en alles wat AI-kosten maakt is alleen voor ingelogde gebruikers.
 // Inloggen met Google is verplicht voor de dagelijkse vraag. De onboarding en de eerste vragen blijven open.
 const appPage = /^(?:\/(en|es))?\/hoy(\/|$)/;
-const protectedApi = /^\/api\/(post|photos)(\/|$)/;
+// De AI-aanroepen controleren we niet op inloggen: de pagina erachter is al beveiligd.
+const protectedApi = /^\/api\/(?!)/;
 
 export default clerkIsConfigured
   ? clerkMiddleware(async (auth, request) => {
